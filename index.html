@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Expense Calculator — JCNay Vida Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0a1a2a;--navy2:#12314d;--gold:#c9a86a;--gold-dark:#a07840;--cream:#faf7f2;--cream2:#f3eee7;--muted:#6b7280;--text:#1f2937;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;}
+.topbar{background:rgba(10,26,42,0.98);border-bottom:1px solid rgba(201,168,106,0.2);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar-logo{font-family:'Playfair Display',serif;font-size:17px;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.topbar-logo span{color:var(--gold);font-style:italic;}
+.back{font-size:12px;color:rgba(250,247,242,0.4);}
+.lang-toggle{display:flex;background:rgba(201,168,106,0.1);border:1px solid rgba(201,168,106,0.3);border-radius:50px;padding:3px;}
+.lang-btn{padding:4px 12px;border-radius:50px;border:none;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:rgba(250,247,242,0.5);transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.lang-btn.active{background:var(--gold-dark);color:#fff;}
+.calc-hero{background:linear-gradient(140deg,#0a1a2a 0%,#0f3545 60%,#0a2218 100%);padding:64px 40px 56px;text-align:center;}
+.calc-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.calc-title{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,40px);color:var(--cream);line-height:1.2;margin:0 0 14px;}
+.calc-title em{font-style:italic;color:var(--gold);}
+.calc-sub{font-size:15px;color:rgba(250,247,242,0.6);max-width:580px;margin:0 auto;line-height:1.7;}
+.calc-card{max-width:900px;margin:48px auto;background:var(--cream);border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.4);}
+.calc-inputs{padding:40px;}
+.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold-dark);margin-bottom:20px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px;}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.field input[type="range"]{width:100%;accent-color:var(--gold-dark);height:6px;margin-bottom:8px;}
+.field select{width:100%;padding:13px 16px;border:1.5px solid var(--cream2);border-radius:10px;font-size:15px;color:var(--navy);background:#fff;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;}
+.field select:focus{border-color:var(--gold);}
+.age-display{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);}
+.age-display strong{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold-dark);font-weight:700;}
+.calc-results{display:none;padding:0 40px 40px;}
+.calc-results.show{display:block;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px 0 28px;}
+.results-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:24px;}
+.result-row{border-radius:14px;padding:20px 24px;border:1px solid rgba(10,26,42,0.08);}
+.result-row-now{background:var(--navy);border-color:rgba(111,207,151,0.3);}
+.result-row-wait{background:#fff;border-color:var(--cream2);}
+.rr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.rr-label{font-size:13.5px;}
+.result-row-now .rr-label{color:rgba(250,247,242,0.7);}
+.result-row-wait .rr-label{color:var(--muted);}
+.rr-badge{padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;}
+.badge-now{background:rgba(111,207,151,0.15);color:#6fcf97;}
+.badge-wait{background:rgba(255,100,100,0.1);color:#ff7070;}
+.rr-amount{display:flex;align-items:baseline;gap:4px;margin-bottom:10px;}
+.rr-amount .amount{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;}
+.result-row-now .amount{color:#6fcf97;}
+.result-row-wait .amount{color:var(--navy);}
+.rr-amount .mo{font-size:13px;color:var(--muted);}
+.rr-bar-track{background:rgba(0,0,0,0.06);border-radius:4px;height:6px;overflow:hidden;}
+.result-row-now .rr-bar-track{background:rgba(255,255,255,0.1);}
+.rr-bar-fill{height:100%;border-radius:4px;transition:width 0.7s ease;}
+.bar-now{background:#6fcf97;}
+.bar-wait{background:var(--gold);}
+.extra-cost{background:rgba(255,100,100,0.06);border:1px solid rgba(255,100,100,0.15);border-radius:14px;padding:20px 24px;margin-bottom:20px;}
+.ec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#e74c3c;margin-bottom:8px;}
+.ec-amount{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#e74c3c;margin-bottom:4px;}
+.ec-sub{font-size:13px;color:var(--muted);}
+.insight{background:rgba(201,168,106,0.08);border:1px solid rgba(201,168,106,0.2);border-radius:14px;padding:24px;margin:20px 0;}
+.insight h4{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);margin-bottom:12px;}
+.insight ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.insight li{font-size:13.5px;color:var(--muted);padding-left:18px;position:relative;line-height:1.6;}
+.insight li::before{content:'✓';position:absolute;left:0;color:var(--gold-dark);font-weight:700;}
+.calc-cta{background:linear-gradient(140deg,#071828,#0a3d4a);padding:40px;text-align:center;}
+.calc-cta p{font-size:15px;color:rgba(250,247,242,0.65);margin-bottom:20px;line-height:1.7;}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;padding:15px 36px;background:#25D366;color:#fff;font-weight:700;font-size:15px;border-radius:50px;text-decoration:none;box-shadow:0 8px 28px rgba(37,211,102,0.35);transition:transform 0.2s,box-shadow 0.2s;}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(37,211,102,0.5);}
+.calc-footer{padding:20px 40px;text-align:center;}
+.calc-footer p{font-size:11px;color:rgba(250,247,242,0.2);line-height:1.7;}
+@media(max-width:700px){
+  .topbar{padding:12px 20px;}
+  .calc-hero{padding:48px 20px 40px;}
+  .calc-card{margin:24px 16px;}
+  .calc-inputs,.calc-results{padding:24px 20px;}
+  .field-row{grid-template-columns:1fr;}
+  .calc-cta{padding:32px 20px;}
+  .rr-amount .amount{font-size:26px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="https://seguros.azurewebstudio.com" class="topbar-logo">
+    <span class="back">← </span>JCNay <span>Vida</span> Team
+  </a>
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+  </div>
+</nav>
+
+<header class="calc-hero">
+  <div class="calc-eyebrow" data-i18n="eyebrow">Final Expense Insurance Calculator</div>
+  <h1 class="calc-title" data-i18n="title">💸 Final Expense<br><em>What does waiting really cost you?</em></h1>
+  <p class="calc-sub" data-i18n="sub">Every year you delay getting a final expense policy, your monthly premium goes up — permanently. See the real cost of waiting at any age.</p>
+</header>
+
+<div class="calc-card">
+  <div class="calc-inputs">
+    <div class="section-label" data-i18n="inputs-label">Your Information</div>
+    <div class="field-row">
+      <div class="field">
+        <label data-i18n="lbl-age">Your Current Age</label>
+        <input type="range" id="fe-age" min="40" max="75" value="50" oninput="calculate()">
+        <div class="age-display">
+          <span>40</span>
+          <strong id="age-val">50</strong>
+          <span>75</span>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="lbl-coverage">Coverage Amount</label>
+        <select id="fe-coverage" onchange="calculate()">
+          <option value="10000">$10,000</option>
+          <option value="15000">$15,000</option>
+          <option value="20000" selected>$20,000</option>
+          <option value="25000">$25,000</option>
+          <option value="30000">$30,000</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-results show" id="results">
+    <div style="padding:0">
+      <div class="divider"></div>
+      <div class="section-label" id="results-label">Comparison at age 50</div>
+      <div class="results-grid" id="results-grid"></div>
+
+      <div class="extra-cost" id="extra-cost-box">
+        <div class="ec-label" data-i18n="ec-label">⚠️ Total extra cost of waiting until 80</div>
+        <div class="ec-amount" id="ec-amount">$0</div>
+        <div class="ec-sub" id="ec-sub">in additional premiums over 20 years</div>
+      </div>
+
+      <div class="insight">
+        <h4 data-i18n="insight-title">Why you should act now, not later</h4>
+        <ul>
+          <li data-i18n="ins-1">Your premium is <strong>locked in at your current age</strong> — it never increases after you're approved</li>
+          <li data-i18n="ins-2">Final expense insurance requires <strong>no medical exam</strong> — approval is fast and simple</li>
+          <li data-i18n="ins-3">A funeral in the USA costs <strong>$8,000–$15,000</strong> — that burden falls on your family without a plan</li>
+          <li data-i18n="ins-4">Coverage is <strong>permanent</strong> — unlike term life, it never expires as long as you pay the premium</li>
+          <li data-i18n="ins-5">The younger you are when you apply, the <strong>more coverage you get for less money</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="calc-cta">
+      <p data-i18n="cta-text">Your rate today is the lowest it will ever be. Every month you wait, that rate goes up permanently. Let Yunersy find the best final expense policy for your age and budget — in minutes, at no cost.</p>
+      <a href="https://wa.me/19086774196?text=Hi%20Yunersy,%20I%20used%20the%20Final%20Expense%20calculator%20and%20want%20to%20get%20covered%20now." class="btn-wa" target="_blank">
+        <span>💬</span> <span data-i18n="cta-btn">Lock in my rate today — free consultation</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="calc-footer">
+  <p data-i18n="footer">*Monthly premium estimates based on approximate market averages for non-tobacco females. Actual rates vary by health, gender, insurer, and state. Results are illustrative. JCNay Vida Team · Licensed Agent NJ #3003419400 · FL #G365745</p>
+</div>
+
+<script>
+const T = {
+  en:{
+    "eyebrow":"Final Expense Insurance Calculator",
+    "title":"💸 Final Expense<br><em>What does waiting really cost you?</em>",
+    "sub":"Every year you delay getting a final expense policy, your monthly premium goes up — permanently. See the real cost of waiting at any age.",
+    "inputs-label":"Your Information","lbl-age":"Your Current Age","lbl-coverage":"Coverage Amount",
+    "now-label":"Your rate TODAY","wait-60":"If you wait until 60","wait-70":"If you wait until 70","wait-80":"If you wait until 80",
+    "badge-best":"✔ Best time to act","badge-extra":"+{pct}% more expensive",
+    "mo":"/mo","mo-long":"per month",
+    "ec-label":"⚠️ Total extra cost of waiting until 80","ec-sub-text":"in additional premiums over 20 years",
+    "results-label-text":"Comparison at age {age}",
+    "insight-title":"Why you should act now, not later",
+    "ins-1":"Your premium is <strong>locked in at your current age</strong> — it never increases after you're approved",
+    "ins-2":"Final expense insurance requires <strong>no medical exam</strong> — approval is fast and simple",
+    "ins-3":"A funeral in the USA costs <strong>$8,000–$15,000</strong> — that burden falls on your family without a plan",
+    "ins-4":"Coverage is <strong>permanent</strong> — unlike term life, it never expires as long as you pay the premium",
+    "ins-5":"The younger you are when you apply, the <strong>more coverage you get for less money</strong>",
+    "cta-text":"Your rate today is the lowest it will ever be. Every month you wait, that rate goes up permanently. Let Yunersy find the best final expense policy for your age and budget — in minutes, at no cost.",
+    "cta-btn":"Lock in my rate today — free consultation",
+    "footer":"*Monthly premium estimates based on approximate market averages for non-tobacco females. Actual rates vary by health, gender, insurer, and state. Illustrative only. JCNay Vida Team · NJ #3003419400 · FL #G365745"
+  },
+  es:{
+    "eyebrow":"Calculadora de Seguro de Gastos Finales",
+    "title":"💸 Gastos Finales<br><em>¿Cuánto te cuesta realmente esperar?</em>",
+    "sub":"Cada año que demoras en obtener una póliza de gastos finales, tu prima mensual sube — de forma permanente. Ve el costo real de esperar a cualquier edad.",
+    "inputs-label":"Tu Información","lbl-age":"Tu Edad Actual","lbl-coverage":"Monto de Cobertura",
+    "now-label":"Tu prima HOY","wait-60":"Si esperas a los 60","wait-70":"Si esperas a los 70","wait-80":"Si esperas a los 80",
+    "badge-best":"✔ Mejor momento para actuar","badge-extra":"+{pct}% más caro",
+    "mo":"/mes","mo-long":"al mes",
+    "ec-label":"⚠️ Costo extra total de esperar hasta los 80","ec-sub-text":"en primas adicionales durante 20 años",
+    "results-label-text":"Comparación a los {age} años",
+    "insight-title":"Por qué debes actuar ahora y no después",
+    "ins-1":"Tu prima queda <strong>fija a tu edad actual</strong> — nunca aumenta después de ser aprobado/a",
+    "ins-2":"El seguro de gastos finales <strong>no requiere examen médico</strong> — la aprobación es rápida y simple",
+    "ins-3":"Un funeral en USA cuesta <strong>$8,000–$15,000</strong> — esa carga cae sobre tu familia sin un plan",
+    "ins-4":"La cobertura es <strong>permanente</strong> — a diferencia del término, nunca vence mientras pagues la prima",
+    "ins-5":"Cuanto más joven apliques, <strong>más cobertura obtienes por menos dinero</strong>",
+    "cta-text":"Tu prima hoy es la más baja que será. Cada mes que esperas, esa prima sube permanentemente. Deja que Yunersy encuentre la mejor póliza de gastos finales para tu edad y presupuesto — en minutos, sin costo.",
+    "cta-btn":"Fijar mi prima hoy — consulta gratuita",
+    "footer":"*Estimaciones de prima mensual basadas en promedios aproximados del mercado para mujeres no fumadoras. Las tarifas reales varían por salud, género, aseguradora y estado. Solo ilustrativo. JCNay Vida Team · NJ #3003419400 · FL #G365745"
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang=lang;
+  localStorage.setItem('jcnay-calc-lang',lang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(T[lang][k])el.innerHTML=T[lang][k];});
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  calculate();
+}
+
+function rate(a){
+  if(a<=44) return 1.80;
+  if(a<=49) return 2.20;
+  if(a<=54) return 2.80;
+  if(a<=59) return 3.60;
+  if(a<=64) return 4.80;
+  if(a<=69) return 6.50;
+  if(a<=74) return 9.20;
+  return 13.50;
+}
+
+function fmt(n){return '$'+parseFloat(n).toFixed(2);}
+function fmtInt(n){return '$'+Math.round(n).toLocaleString('en-US');}
+
+function calculate(){
+  const age  = parseInt(document.getElementById('fe-age').value);
+  const cov  = parseInt(document.getElementById('fe-coverage').value);
+  const units= cov/1000;
+  const lang = document.documentElement.lang||'en';
+  const L    = T[lang];
+
+  document.getElementById('age-val').textContent = age;
+  document.getElementById('results-label').textContent = L['results-label-text'].replace('{age}',age);
+
+  const nowR  = rate(age)*units;
+  const r60   = rate(60)*units;
+  const r70   = rate(70)*units;
+  const r80   = rate(80)*units;
+  const nowTotal20 = nowR*12*20;
+
+  function row(label, monthly, isNow, compareR){
+    const pct = compareR ? Math.round((monthly-compareR)/compareR*100) : 0;
+    const badgeText = isNow ? L['badge-best'] : L['badge-extra'].replace('{pct}','+'+pct);
+    const barW = isNow ? 25 : Math.min(100, 25+pct);
+    const el = document.createElement('div');
+    el.className = 'result-row ' + (isNow ? 'result-row-now' : 'result-row-wait');
+    el.innerHTML = `
+      <div class="rr-top">
+        <span class="rr-label">${label}</span>
+        <span class="rr-badge ${isNow?'badge-now':'badge-wait'}">${badgeText}</span>
+      </div>
+      <div class="rr-amount">
+        <span class="amount">${fmt(monthly)}</span>
+        <span class="mo">${L['mo']}</span>
+      </div>
+      <div class="rr-bar-track">
+        <div class="rr-bar-fill ${isNow?'bar-now':'bar-wait'}" style="width:${barW}%"></div>
+      </div>`;
+    return el;
+  }
+
+  const grid = document.getElementById('results-grid');
+  grid.innerHTML = '';
+  grid.appendChild(row(L['now-label'], nowR, true, null));
+  if(age < 60) grid.appendChild(row(L['wait-60'], r60, false, nowR));
+  if(age < 70) grid.appendChild(row(L['wait-70'], r70, false, nowR));
+  grid.appendChild(row(L['wait-80'], r80, false, nowR));
+
+  // Extra cost of waiting to 80 vs now (20yr total)
+  const total80 = r80*12*20;
+  const extra   = total80 - nowTotal20;
+  document.getElementById('ec-amount').textContent = fmtInt(Math.max(0,extra));
+  document.getElementById('ec-sub').textContent = L['ec-sub-text'];
+  document.getElementById('ec-label').innerHTML = L['ec-label'];
+}
+
+const _lang=localStorage.getItem('jcnay-calc-lang')||'en';
+document.addEventListener('DOMContentLoaded',()=>{setLang(_lang);calculate();});
+</script>
+</body>
+</html>
