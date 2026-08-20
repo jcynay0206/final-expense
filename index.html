@@ -3,286 +3,2519 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Final Expense Calculator — JCNay Vida Team</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>JCNay Vida Team — Financial Protection for Hispanic Families</title>
+<meta name="description" content="Educación, herramientas y acompañamiento para construir un futuro seguro. Seguros de vida IUL, retiro libre de impuestos y protección familiar.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{--navy:#0a1a2a;--navy2:#12314d;--gold:#c9a86a;--gold-dark:#a07840;--cream:#faf7f2;--cream2:#f3eee7;--muted:#6b7280;--text:#1f2937;}
-html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--text);min-height:100vh;}
-.topbar{background:rgba(10,26,42,0.98);border-bottom:1px solid rgba(201,168,106,0.2);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
-.topbar-logo{font-family:'Playfair Display',serif;font-size:17px;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:8px;}
-.topbar-logo span{color:var(--gold);font-style:italic;}
-.back{font-size:12px;color:rgba(250,247,242,0.4);}
-.lang-toggle{display:flex;background:rgba(201,168,106,0.1);border:1px solid rgba(201,168,106,0.3);border-radius:50px;padding:3px;}
-.lang-btn{padding:4px 12px;border-radius:50px;border:none;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:rgba(250,247,242,0.5);transition:all 0.2s;font-family:'DM Sans',sans-serif;}
-.lang-btn.active{background:var(--gold-dark);color:#fff;}
-.calc-hero{background:linear-gradient(140deg,#0a1a2a 0%,#0f3545 60%,#0a2218 100%);padding:64px 40px 56px;text-align:center;}
-.calc-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-.calc-title{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,40px);color:var(--cream);line-height:1.2;margin:0 0 14px;}
-.calc-title em{font-style:italic;color:var(--gold);}
-.calc-sub{font-size:15px;color:rgba(250,247,242,0.6);max-width:580px;margin:0 auto;line-height:1.7;}
-.calc-card{max-width:900px;margin:48px auto;background:var(--cream);border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.4);}
-.calc-inputs{padding:40px;}
-.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold-dark);margin-bottom:20px;}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px;}
-.field label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;}
-.field input[type="range"]{width:100%;accent-color:var(--gold-dark);height:6px;margin-bottom:8px;}
-.field select{width:100%;padding:13px 16px;border:1.5px solid var(--cream2);border-radius:10px;font-size:15px;color:var(--navy);background:#fff;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;}
-.field select:focus{border-color:var(--gold);}
-.age-display{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);}
-.age-display strong{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold-dark);font-weight:700;}
-.calc-results{display:none;padding:0 40px 40px;}
-.calc-results.show{display:block;}
-.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px 0 28px;}
-.results-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:24px;}
-.result-row{border-radius:14px;padding:20px 24px;border:1px solid rgba(10,26,42,0.08);}
-.result-row-now{background:var(--navy);border-color:rgba(111,207,151,0.3);}
-.result-row-wait{background:#fff;border-color:var(--cream2);}
-.rr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-.rr-label{font-size:13.5px;}
-.result-row-now .rr-label{color:rgba(250,247,242,0.7);}
-.result-row-wait .rr-label{color:var(--muted);}
-.rr-badge{padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;}
-.badge-now{background:rgba(111,207,151,0.15);color:#6fcf97;}
-.badge-wait{background:rgba(255,100,100,0.1);color:#ff7070;}
-.rr-amount{display:flex;align-items:baseline;gap:4px;margin-bottom:10px;}
-.rr-amount .amount{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;}
-.result-row-now .amount{color:#6fcf97;}
-.result-row-wait .amount{color:var(--navy);}
-.rr-amount .mo{font-size:13px;color:var(--muted);}
-.rr-bar-track{background:rgba(0,0,0,0.06);border-radius:4px;height:6px;overflow:hidden;}
-.result-row-now .rr-bar-track{background:rgba(255,255,255,0.1);}
-.rr-bar-fill{height:100%;border-radius:4px;transition:width 0.7s ease;}
-.bar-now{background:#6fcf97;}
-.bar-wait{background:var(--gold);}
-.extra-cost{background:rgba(255,100,100,0.06);border:1px solid rgba(255,100,100,0.15);border-radius:14px;padding:20px 24px;margin-bottom:20px;}
-.ec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#e74c3c;margin-bottom:8px;}
-.ec-amount{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#e74c3c;margin-bottom:4px;}
-.ec-sub{font-size:13px;color:var(--muted);}
-.insight{background:rgba(201,168,106,0.08);border:1px solid rgba(201,168,106,0.2);border-radius:14px;padding:24px;margin:20px 0;}
-.insight h4{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);margin-bottom:12px;}
-.insight ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
-.insight li{font-size:13.5px;color:var(--muted);padding-left:18px;position:relative;line-height:1.6;}
-.insight li::before{content:'✓';position:absolute;left:0;color:var(--gold-dark);font-weight:700;}
-.calc-cta{background:linear-gradient(140deg,#071828,#0a3d4a);padding:40px;text-align:center;}
-.calc-cta p{font-size:15px;color:rgba(250,247,242,0.65);margin-bottom:20px;line-height:1.7;}
-.btn-wa{display:inline-flex;align-items:center;gap:10px;padding:15px 36px;background:#25D366;color:#fff;font-weight:700;font-size:15px;border-radius:50px;text-decoration:none;box-shadow:0 8px 28px rgba(37,211,102,0.35);transition:transform 0.2s,box-shadow 0.2s;}
-.btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(37,211,102,0.5);}
-.calc-footer{padding:20px 40px;text-align:center;}
-.calc-footer p{font-size:11px;color:rgba(250,247,242,0.2);line-height:1.7;}
-@media(max-width:700px){
-  .topbar{padding:12px 20px;}
-  .calc-hero{padding:48px 20px 40px;}
-  .calc-card{margin:24px 16px;}
-  .calc-inputs,.calc-results{padding:24px 20px;}
-  .field-row{grid-template-columns:1fr;}
-  .calc-cta{padding:32px 20px;}
-  .rr-amount .amount{font-size:26px;}
-}
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0a1a2a;
+    --navy2: #12314d;
+    --gold: #c9a86a;
+    --gold-dark: #a07840;
+    --gold-light: #e3cfa3;
+    --cream: #faf7f2;
+    --cream2: #f3eee7;
+    --cream3: #ede5d8;
+    --white: #ffffff;
+    --muted: #6b7280;
+    --text: #1f2937;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 900;
+    padding: 16px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,247,242,0.96);
+    border-bottom: 1px solid rgba(201,168,106,0.2);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: var(--navy);
+  }
+  .nav-logo span { color: var(--gold-dark); font-style: italic; }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-dark); }
+
+  .nav-cta {
+    background: var(--navy); color: var(--cream);
+    padding: 10px 24px; font-size: 12px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    background:
+      radial-gradient(ellipse at 80% 40%, rgba(201,168,106,0.08) 0%, transparent 60%),
+      var(--cream);
+    position: relative; overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-content { max-width: 680px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold-dark);
+    background: rgba(201,168,106,0.1);
+    border: 1px solid rgba(201,168,106,0.3);
+    padding: 6px 16px; margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 600; line-height: 1.1;
+    color: var(--navy); margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-dark); }
+
+  .hero-sub {
+    font-size: 17px; line-height: 1.8; color: var(--muted);
+    max-width: 540px; margin-bottom: 40px; font-weight: 300;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--navy); color: var(--cream);
+    padding: 15px 36px; font-size: 13px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: background 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-dark); }
+
+  .btn-secondary {
+    background: transparent; color: var(--navy);
+    padding: 15px 36px; font-size: 13px; font-weight: 500;
+    border: 1px solid rgba(10,26,42,0.25); cursor: pointer;
+    text-decoration: none; display: inline-block; transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold-dark); color: var(--gold-dark); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 56px;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 600; color: var(--navy);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+
+  /* SECTIONS */
+  .section { padding: 100px 60px; }
+  .section-alt { background: var(--cream2); }
+  .section-dark { background: var(--navy); }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold-dark);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--gold); }
+  .section-label.center { justify-content: center; }
+  .section-label.center::after { content: ''; width: 24px; height: 2px; background: var(--gold); }
+  .section-label.light { color: var(--gold-light); }
+  .section-label.light::before, .section-label.light::after { background: var(--gold-light); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 600; line-height: 1.15; color: var(--navy);
+  }
+  .section-title.light { color: var(--cream); }
+  .section-title.center { text-align: center; }
+
+  .section-sub {
+    font-size: 15px; color: var(--muted); line-height: 1.8;
+    font-weight: 300; max-width: 560px; margin-top: 14px;
+  }
+  .section-sub.center { text-align: center; margin: 14px auto 0; }
+  .section-sub.light { color: rgba(250,247,242,0.6); }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; max-width: 1100px; margin: 60px auto 0;
+  }
+
+  .service-card {
+    background: var(--white); padding: 40px 32px;
+    border-top: 3px solid transparent; transition: all 0.3s;
+  }
+  .service-card:hover { border-top-color: var(--gold); transform: translateY(-4px); }
+
+  .service-icon { font-size: 40px; margin-bottom: 20px; }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600; margin-bottom: 12px; color: var(--navy);
+  }
+  .service-desc { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* WHY */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; max-width: 1100px; margin: 60px auto 0;
+  }
+
+  .why-card {
+    background: var(--white); padding: 36px 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+    border-left: 3px solid transparent; transition: border-color 0.3s;
+  }
+  .why-card:hover { border-left-color: var(--gold); }
+
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px; font-weight: 600; color: var(--gold-light);
+    flex-shrink: 0; line-height: 1;
+  }
+  .why-title { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .why-desc { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* BLOG */
+  .blog-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; max-width: 1100px; margin: 60px auto 0;
+  }
+
+  .blog-card {
+    background: var(--white); border-radius: 2px;
+    overflow: hidden; transition: all 0.3s;
+    border: 1px solid rgba(201,168,106,0.1);
+    cursor: pointer;
+  }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,26,42,0.1); }
+
+  .blog-card-top {
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    padding: 32px 28px; position: relative; overflow: hidden;
+  }
+  .blog-card-top::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(201,168,106,0.1);
+  }
+
+  .blog-cat {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600; color: var(--cream);
+    line-height: 1.3;
+  }
+
+  .blog-card-body { padding: 20px 24px 24px; }
+  .blog-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; font-weight: 300; }
+  .blog-date { font-size: 11px; color: var(--gold-dark); font-weight: 500; }
+  .blog-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--navy);
+    text-decoration: none; margin-top: 12px;
+    border-bottom: 1px solid var(--gold-light); padding-bottom: 2px;
+    transition: color 0.3s;
+  }
+  .blog-link:hover { color: var(--gold-dark); }
+
+  /* POST MODAL */
+  .post-overlay {
+    position: fixed; inset: 0;
+    background: rgba(10,26,42,0.85);
+    z-index: 800; display: none;
+    align-items: flex-start; justify-content: center;
+    padding: 40px 20px; overflow-y: auto;
+  }
+  .post-overlay.open { display: flex; }
+
+  .post-modal {
+    background: var(--cream); max-width: 760px; width: 100%;
+    padding: 60px; position: relative; margin: auto;
+  }
+
+  .post-close {
+    position: absolute; top: 20px; right: 24px;
+    background: none; border: none; font-size: 24px;
+    color: var(--muted); cursor: pointer; line-height: 1;
+  }
+  .post-close:hover { color: var(--navy); }
+
+  .post-cat {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px;
+  }
+  .post-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 38px); font-weight: 600;
+    color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+  }
+  .post-date { font-size: 12px; color: var(--muted); margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--cream3); }
+  .post-content { font-size: 15px; line-height: 1.85; color: var(--text); }
+  .post-content h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--navy); margin: 32px 0 12px; }
+  .post-content h3 { font-size: 17px; color: var(--navy); margin: 24px 0 8px; }
+  .post-content p { margin-bottom: 16px; }
+  .post-content ul, .post-content ol { margin: 12px 0 16px 20px; }
+  .post-content li { margin-bottom: 6px; }
+  .post-content strong { color: var(--navy); }
+  .post-content hr { border: none; border-top: 1px solid var(--cream3); margin: 24px 0; }
+  .post-content blockquote { border-left: 3px solid var(--gold); padding-left: 16px; color: var(--muted); font-style: italic; margin: 20px 0; }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 120px 60px; text-align: center;
+    background: var(--navy); position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(201,168,106,0.06);
+  }
+
+  /* TEAM */
+  .team-card {
+    background: var(--white); padding: 48px;
+    max-width: 700px; margin: 60px auto 0;
+    display: flex; gap: 36px; align-items: center;
+    border-left: 4px solid var(--gold);
+  }
+  .team-avatar {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; flex-shrink: 0;
+  }
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 600; color: var(--navy); margin-bottom: 4px;
+  }
+  .team-role { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px; }
+  .team-bio { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; max-width: 1000px; margin: 0 auto;
+    align-items: center;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid rgba(250,247,242,0.08);
+  }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(201,168,106,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .contact-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,247,242,0.4); margin-bottom: 4px; }
+  .contact-value { font-size: 15px; color: var(--cream); }
+  .contact-value a { color: var(--gold-light); text-decoration: none; }
+  .contact-value a:hover { color: var(--gold); }
+
+  .contact-form { background: rgba(255,255,255,0.04); padding: 40px; border: 1px solid rgba(201,168,106,0.2); }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(250,247,242,0.4); }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,106,0.2);
+    color: var(--cream); padding: 10px 14px; font-size: 13px;
+    font-family: 'DM Sans', sans-serif; outline: none; resize: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(201,168,106,0.6); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(250,247,242,0.25); }
+  .form-group select option { background: var(--navy); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); padding: 40px 60px;
+    border-top: 1px solid rgba(201,168,106,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--cream);
+  }
+  .footer-brand span { color: var(--gold-light); font-style: italic; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: rgba(250,247,242,0.4); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy { font-size: 11px; color: rgba(250,247,242,0.2); }
+  .footer-by { font-size: 11px; color: rgba(250,247,242,0.2); }
+  .footer-by a { color: rgba(201,168,106,0.5); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero, .section, .cta-section { padding-left: 24px; padding-right: 24px; }
+    .services-grid, .blog-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .team-card { flex-direction: column; text-align: center; }
+    footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    .post-modal { padding: 40px 24px; }
+    .hero-stats { gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .blog-grid { grid-template-columns: 1fr; }
+  }
+
+
+  .lang-toggle {
+    display: flex; align-items: center;
+    background: rgba(201,168,106,0.1);
+    border: 1px solid rgba(201,168,106,0.3);
+    border-radius: 50px; padding: 3px;
+    gap: 2px;
+  }
+  .lang-btn {
+    padding: 4px 12px; border-radius: 50px; border: none;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    background: transparent; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--gold-dark); color: white;
+  }
+
+  .chat-open {
+    display: flex !important;
+    flex-direction: column !important;
+  }
 </style>
 </head>
 <body>
 
-<nav class="topbar">
-  <a href="https://seguros.azurewebstudio.com" class="topbar-logo">
-    <span class="back">← </span>JCNay <span>Vida</span> Team
-  </a>
-  <div class="lang-toggle">
-    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JCNay <span>Vida</span> Team</div>
+  <ul class="nav-links">
+    <li><a href="#servicios" data-i18n="nav-services">Services</a></li>
+    <li><a href="#calculadoras" data-i18n="nav-calc">Calculators</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#equipo" data-i18n="nav-team">Team</a></li>
+    <li><a href="#contacto" data-i18n="nav-contact">Contact</a></li>
+    <li><a href="#unete" data-i18n="nav-join">Join</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+    </div>
+    <a href="https://wa.me/19086774196?text=Hi,%20I%27m%20interested%20in%20a%20free%20life%20insurance%20consultation" class="nav-cta" target="_blank" data-i18n="nav-cta">Free Consultation</a>
   </div>
 </nav>
 
-<header class="calc-hero">
-  <div class="calc-eyebrow" data-i18n="eyebrow">Final Expense Insurance Calculator</div>
-  <h1 class="calc-title" data-i18n="title">💸 Final Expense<br><em>What does waiting really cost you?</em></h1>
-  <p class="calc-sub" data-i18n="sub">Every year you delay getting a final expense policy, your monthly premium goes up — permanently. See the real cost of waiting at any age.</p>
-</header>
-
-<div class="calc-card">
-  <div class="calc-inputs">
-    <div class="section-label" data-i18n="inputs-label">Your Information</div>
-    <div class="field-row">
-      <div class="field">
-        <label data-i18n="lbl-age">Your Current Age</label>
-        <input type="range" id="fe-age" min="40" max="75" value="50" oninput="calculate()">
-        <div class="age-display">
-          <span>40</span>
-          <strong id="age-val">50</strong>
-          <span>75</span>
+<!-- HERO PERSONAL -->
+<section class="hero hero-personal-v2">
+  <div class="hero-personal-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hp-dot"></span>
+        <span data-i18n="hero-eyebrow">Licensed Agent · New Jersey &amp; Florida</span>
+      </div>
+      <h1 class="hero-title" data-i18n="hero-title">
+        Protect your family today<br>
+        and build a future of<br>
+        <em>financial peace of mind.</em>
+      </h1>
+      <p class="hero-sub" data-i18n="hero-sub">
+        Personalized guidance in English and Spanish for Hispanic families in the United States.
+        No fine print, no pressure — just clarity and a plan that truly works.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20quiero%20agendar%20mi%20asesor%C3%ADa%20gratuita." class="btn-wa-hero" target="_blank">
+          <span class="hp-dot"></span> <span data-i18n="hero-cta">Schedule your free consultation</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">NJ · FL</div>
+          <div class="stat-label" data-i18n="stat-licensed">Licensed</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label" data-i18n="stat-spanish">Bilingual</div>
+        </div>
+        <div>
+          <div class="stat-num">$0</div>
+          <div class="stat-label" data-i18n="stat-consult">Initial consultation</div>
         </div>
       </div>
-      <div class="field">
-        <label data-i18n="lbl-coverage">Coverage Amount</label>
-        <select id="fe-coverage" onchange="calculate()">
-          <option value="10000">$10,000</option>
-          <option value="15000">$15,000</option>
-          <option value="20000" selected>$20,000</option>
-          <option value="25000">$25,000</option>
-          <option value="30000">$30,000</option>
-        </select>
+    </div>
+    <div class="hero-foto-col">
+      <div class="hero-foto-marco">
+        <img src="/yunersy.jpg" alt="Yunersy Salabarria — Asesora de Seguros de Vida" class="hero-foto-img">
+        <div class="hero-foto-badge-v2">
+          <div class="hfb-avatar">Y</div>
+          <div>
+            <strong>Yunersy Salabarria</strong>
+            <span data-i18n="badge-title">Licensed Agent · NJ &amp; FL</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="calc-results show" id="results">
-    <div style="padding:0">
-      <div class="divider"></div>
-      <div class="section-label" id="results-label">Comparison at age 50</div>
-      <div class="results-grid" id="results-grid"></div>
+<style>
+.hero-personal-v2 {
+  background: radial-gradient(ellipse at 70% 40%, rgba(201,168,106,0.1) 0%, transparent 60%), var(--cream) !important;
+  padding: 120px 60px 80px !important;
+  overflow: hidden;
+  position: relative;
+}
+.hero-personal-v2::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.hero-personal-inner {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 60px;
+  max-width: 1160px;
+  margin: 0 auto;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-personal-v2 .hero-eyebrow {
+  background: rgba(201,168,106,0.1);
+  border: 1px solid rgba(201,168,106,0.3);
+  color: var(--gold-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hp-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #25D366;
+  animation: hpdot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes hpdot { 0%,100%{opacity:1}50%{opacity:0.3} }
+.hero-personal-v2 .hero-title { color: var(--navy); }
+.hero-personal-v2 .hero-title em { color: var(--gold-dark); }
+.hero-personal-v2 .hero-sub { color: var(--muted); }
+.hero-personal-v2 .stat-num { color: var(--navy); }
+.hero-personal-v2 .stat-label { color: var(--muted); }
+.btn-wa-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 40px;
+  background: #25D366;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn-wa-hero:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(37,211,102,0.55);
+}
+.hero-foto-col { position: relative; }
+.hero-foto-marco {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.hero-foto-marco::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 28px;
+  border: 1px solid rgba(201,168,106,0.2);
+  background: rgba(201,168,106,0.04);
+}
+.hero-foto-img {
+  width: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+  object-position: top center;
+  aspect-ratio: 3/4;
+  display: block;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+.hero-foto-badge-v2 {
+  position: absolute;
+  bottom: -18px;
+  left: -18px;
+  background: white;
+  border: 1px solid rgba(201,168,106,0.3);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  box-shadow: 0 8px 32px rgba(10,26,42,0.12);
+}
+.hfb-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #e3cfa3);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; color: var(--navy);
+  flex-shrink: 0;
+}
+.hero-foto-badge-v2 strong { display: block; font-size: 13px; color: var(--navy); font-weight: 700; }
+.hero-foto-badge-v2 span { display: block; font-size: 11px; color: var(--gold-dark); margin-top: 2px; }
+@media(max-width:960px){
+  .hero-personal-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-foto-col { order: -1; max-width: 280px; margin: 0 auto; }
+  .hero-foto-img { aspect-ratio: 1/1; }
+  .hero-foto-badge-v2 { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .hero-personal-v2 { padding: 100px 24px 60px !important; }
+}
+</style>
 
-      <div class="extra-cost" id="extra-cost-box">
-        <div class="ec-label" data-i18n="ec-label">⚠️ Total extra cost of waiting until 80</div>
-        <div class="ec-amount" id="ec-amount">$0</div>
-        <div class="ec-sub" id="ec-sub">in additional premiums over 20 years</div>
+<div class="divider"></div>
+
+<!-- PROBLEMAS -->
+<section class="section section-dark" id="servicios">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label center light" data-i18n="prob-label">Does this sound familiar?</div>
+    <h2 class="section-title light center" data-i18n="prob-title">The questions that keep<br><em style="font-style:italic;color:var(--gold-light)">families awake at night</em></h2>
+    <p class="section-sub light center" data-i18n="prob-sub">You are not alone. For every one of these concerns there is a clear solution — and I will explain it to you in your language.</p>
+  </div>
+
+  <div class="problemas-grid-v2 reveal">
+    <div class="problema-v2">
+      <div class="pv2-icono">😰</div>
+      <h3 data-i18n="prob-h1">What happens to my family if I'm gone?</h3>
+      <p data-i18n="prob-p1">If something happens to you tomorrow, could your family keep their home and move forward? A plan changes everything.</p>
+      <div class="pv2-tag" data-i18n="prob-t1">✔ Protect your family</div>
+    </div>
+    <div class="problema-v2">
+      <div class="pv2-icono">💸</div>
+      <h3 data-i18n="prob-h2">Who would pay the final expenses?</h3>
+      <p data-i18n="prob-p2">A funeral in the USA can cost between $8,000 and $15,000. That burden should not fall on those who are already grieving.</p>
+      <div class="pv2-tag" data-i18n="prob-t2">✔ Final expenses covered</div>
+    </div>
+    <div class="problema-v2 problema-v2-dest">
+      <div class="pv2-icono">📈</div>
+      <h3 data-i18n="prob-h3">Is my money working for me or going to the IRS?</h3>
+      <p data-i18n="prob-p3">There are legal strategies to grow your money linked to the market and withdraw it in the future <strong>tax-free.</strong></p>
+      <div class="pv2-tag" data-i18n="prob-t3">✔ Living benefits · Growth without risk</div>
+    </div>
+    <div class="problema-v2">
+      <div class="pv2-icono">🏠</div>
+      <h3 data-i18n="prob-h4">How do I build wealth without earning millions?</h3>
+      <p data-i18n="prob-p4">You don't need to be rich to plan. You need to plan to build generational wealth for your children.</p>
+      <div class="pv2-tag" data-i18n="prob-t4">✔ Financial planning tailored to you</div>
+    </div>
+    <div class="problema-v2">
+      <div class="pv2-icono">👴</div>
+      <h3 data-i18n="prob-h5">Will I be able to retire without depending on Social Security?</h3>
+      <p data-i18n="prob-p5">Social Security only covers 40% of your prior income. Families who plan ahead retire with true freedom.</p>
+      <div class="pv2-tag" data-i18n="prob-t5">✔ Savings for the future</div>
+    </div>
+    <div class="problema-v2">
+      <div class="pv2-icono">🎓</div>
+      <h3 data-i18n="prob-h6">Do I understand my options or just hear jargon?</h3>
+      <p data-i18n="prob-p6">IUL, term life, whole life… If no one explained what each one means, making an informed decision is impossible. That is exactly what I do with you.</p>
+      <div class="pv2-tag" data-i18n="prob-t6">✔ Financial education in your language</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:56px" class="reveal">
+    <a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20quiero%20agendar%20mi%20asesor%C3%ADa%20gratuita." class="btn-wa-hero" target="_blank">
+      <span class="hp-dot"></span> <span data-i18n="prob-cta">Schedule your free consultation — no cost</span>
+    </a>
+  </div>
+</section>
+
+<style>
+.problemas-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 56px auto 0;
+}
+.problema-v2 {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(250,247,242,0.08);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.problema-v2:hover { border-color: rgba(201,168,106,0.3); transform: translateY(-4px); }
+.problema-v2-dest {
+  background: rgba(201,168,106,0.08);
+  border-color: rgba(201,168,106,0.22);
+}
+.pv2-icono { font-size: 30px; line-height: 1; }
+.problema-v2 h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--cream); margin: 0; line-height: 1.35;
+}
+.problema-v2 p {
+  font-size: 14px; color: rgba(250,247,242,0.58); line-height: 1.75; margin: 0; flex: 1;
+}
+.problema-v2 p strong { color: var(--gold); }
+.pv2-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  background: rgba(37,211,102,0.1);
+  border: 1px solid rgba(37,211,102,0.2);
+  border-radius: 50px;
+  font-size: 12px; font-weight: 700; color: #6fcf97;
+  margin-top: auto;
+}
+@media(max-width:900px){ .problemas-grid-v2{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .problemas-grid-v2{ grid-template-columns:1fr; } }
+</style>
+
+<div class="divider"></div>
+
+<!-- SOBRE YUNERSY -->
+<section class="section section-alt" id="sobre-mi">
+  <div class="sobre-v2-wrap reveal">
+    <div class="sobre-v2-texto sobre-v2-centrado">
+      <div class="section-label center" data-i18n="about-label">My Story</div>
+      <h2 class="section-title center" data-i18n="about-title">I am Yunersy.<br><em style="font-style:italic;color:var(--gold-dark)">I came to this country<br>with a suitcase full of dreams.</em></h2>
+      <div class="sobre-v2-historia">
+        <p data-i18n="about-p1">As a Hispanic immigrant, I know firsthand what it means to work hard, dream big, and at the same time feel that silent fear: <strong>What happens if something happens to me? Who protects the ones I love most?</strong></p>
+        <p data-i18n="about-p2">That question changed my life. Today my mission is to help Hispanic families in the United States make financial decisions with clarity — to protect what they love most, build a legacy, and live with real peace of mind.</p>
+        <p data-i18n="about-p3">I don't sell you a product. I guide you to understand your options, in your language, without pressure and with full transparency. Because I believe <strong>trust is earned, not demanded.</strong></p>
       </div>
+      <div class="sobre-v2-valores sobre-v2-valores-row">
+        <div class="sv2-valor" data-i18n="val-1">🤝 Honesty</div>
+        <div class="sv2-valor" data-i18n="val-2">❤️ Service</div>
+        <div class="sv2-valor" data-i18n="val-3">🌱 Purpose</div>
+        <div class="sv2-valor" data-i18n="val-4">🎯 Clarity</div>
+      </div>
+      <div class="sobre-v2-logros sobre-v2-logros-center">
+        <div class="sv2-logro"><span class="sv2-num">NJ</span><span class="sv2-label" data-i18n="logro-nj">Licensed<br><small>life insurance</small></span></div>
+        <div class="sv2-sep"></div>
+        <div class="sv2-logro"><span class="sv2-num">FL</span><span class="sv2-label" data-i18n="logro-fl">Licensed<br><small>life insurance</small></span></div>
+        <div class="sv2-sep"></div>
+        <div class="sv2-logro"><span class="sv2-num">100%</span><span class="sv2-label" data-i18n="logro-bi">Bilingual<br><small>English &amp; Spanish</small></span></div>
+      </div>
+      <div style="text-align:center">
+        <a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20quiero%20agendar%20mi%20asesor%C3%ADa%20gratuita." class="btn-primary" target="_blank" style="display:inline-block;margin-top:8px" data-i18n="about-cta">Schedule your free consultation →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div class="insight">
-        <h4 data-i18n="insight-title">Why you should act now, not later</h4>
-        <ul>
-          <li data-i18n="ins-1">Your premium is <strong>locked in at your current age</strong> — it never increases after you're approved</li>
-          <li data-i18n="ins-2">Final expense insurance requires <strong>no medical exam</strong> — approval is fast and simple</li>
-          <li data-i18n="ins-3">A funeral in the USA costs <strong>$8,000–$15,000</strong> — that burden falls on your family without a plan</li>
-          <li data-i18n="ins-4">Coverage is <strong>permanent</strong> — unlike term life, it never expires as long as you pay the premium</li>
-          <li data-i18n="ins-5">The younger you are when you apply, the <strong>more coverage you get for less money</strong></li>
-        </ul>
+<!-- TESTIMONIOS -->
+<section class="section" id="testimonios">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label center" data-i18n="test-label">What my clients say</div>
+    <h2 class="section-title center" data-i18n="test-title">Real families.<br><em style="font-style:italic;color:var(--gold-dark)">Real results.</em></h2>
+    <p class="section-sub center" data-i18n="test-sub">Trust is not asked for — it is built. These are the words of people who took the first step.</p>
+  </div>
+  <div class="test-grid reveal">
+    <div class="test-card">
+      <div class="test-comilla">"</div>
+      <p data-i18n="test-p1">Yunersy explained everything with patience and clarity I had never encountered before. I finally understood how life insurance could also grow my money. My family is protected and I sleep soundly.</p>
+      <div class="test-estrellas">★★★★★</div>
+      <div class="test-autor"><div class="test-av" style="background:linear-gradient(135deg,#1a6b5a,#0a3d4a)">M</div><div><strong>Miguel R.</strong><span data-i18n="test-loc1">New Jersey</span></div></div>
+    </div>
+    <div class="test-card test-dest">
+      <div class="test-comilla">"</div>
+      <p data-i18n="test-p2">As a single mom I was afraid I couldn't protect my kids if something happened to me. Yunersy guided me without pressure and we found a plan that fits my budget. She's more than an advisor — she truly cares.</p>
+      <div class="test-estrellas">★★★★★</div>
+      <div class="test-autor"><div class="test-av" style="background:linear-gradient(135deg,#c9a86a,#a07840);color:#0a1a2a">L</div><div><strong>Lucía M.</strong><span>Elizabeth, NJ</span></div></div>
+    </div>
+    <div class="test-card">
+      <div class="test-comilla">"</div>
+      <p data-i18n="test-p3">I thought life insurance was only for older or wealthy people. Yunersy completely changed my perspective and today I have a policy that also works as an investment. I wish I had started sooner.</p>
+      <div class="test-estrellas">★★★★★</div>
+      <div class="test-autor"><div class="test-av" style="background:linear-gradient(135deg,#5a3a7a,#0a1a2a)">C</div><div><strong>Carlos V.</strong><span>Florida</span></div></div>
+    </div>
+  </div>
+  <p class="test-nota reveal" data-i18n="test-nota">✔ Real client testimonials · Results may vary based on individual circumstances.</p>
+</section>
+
+<!-- ESTADOS / LICENCIAS -->
+<section class="section section-dark" id="licencias">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label center light" data-i18n="lic-label">Official Authorization</div>
+    <h2 class="section-title light center" data-i18n="lic-title">States where I am licensed</h2>
+    <p class="section-sub light center" data-i18n="lic-sub">Certified agent authorized to practice in the following states — your protection is in professional hands.</p>
+  </div>
+  <div class="lic-grid reveal">
+    <div class="lic-card">
+      <div class="lic-top"><span class="lic-emoji">🗽</span><span class="lic-badge"><span data-i18n="lic-badge">● Active License</span></span></div>
+      <h3>New Jersey</h3>
+      <div class="lic-fila"><span class="lic-label">Tipo</span><span>Life Insurance Producer</span></div>
+      <div class="lic-fila"><span class="lic-label">N° de licencia</span><span class="lic-num">3003419400</span></div>
+    </div>
+    <div class="lic-card">
+      <div class="lic-top"><span class="lic-emoji">🌴</span><span class="lic-badge"><span data-i18n="lic-badge">● Active License</span></span></div>
+      <h3>Florida</h3>
+      <div class="lic-fila"><span class="lic-label">Tipo</span><span>Life Insurance Agent</span></div>
+      <div class="lic-fila"><span class="lic-label">N° de licencia</span><span class="lic-num">G365745</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* SOBRE */
+.sobre-v2-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.sobre-v2-centrado { width: 100%; }
+.sobre-v2-historia {
+  display: flex; flex-direction: column; gap: 14px;
+  margin: 20px 0 28px; text-align: left;
+}
+.sobre-v2-historia p { font-size: 16px; line-height: 1.8; color: var(--muted); margin: 0; }
+.sobre-v2-historia strong { color: var(--navy); font-weight: 700; }
+.sobre-v2-valores-row {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; margin-bottom: 28px;
+}
+.sv2-valor {
+  background: white; border: 1px solid rgba(10,26,42,0.08);
+  border-radius: 10px; padding: 10px 18px;
+  font-size: 14px; font-weight: 600; color: var(--navy);
+  box-shadow: 0 2px 8px rgba(10,26,42,0.05);
+}
+.sobre-v2-logros-center {
+  display: flex; align-items: center; gap: 32px;
+  justify-content: center;
+  padding: 24px 0; margin-bottom: 28px;
+  border-top: 1px solid rgba(10,26,42,0.1);
+  border-bottom: 1px solid rgba(10,26,42,0.1);
+}
+.sv2-logro { display: flex; align-items: center; gap: 10px; }
+.sv2-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--gold-dark); line-height: 1; }
+.sv2-label { font-size: 12.5px; color: var(--navy); font-weight: 600; line-height: 1.4; }
+.sv2-label small { font-weight: 400; color: var(--muted); font-size: 11px; display: block; }
+.sv2-sep { width: 1px; height: 36px; background: rgba(10,26,42,0.1); }
+
+/* TESTIMONIOS */
+.test-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; max-width: 1100px; margin: 56px auto 0; align-items: start;
+}
+.test-card {
+  background: white; border-radius: 18px; padding: 28px 24px;
+  border: 1px solid rgba(10,26,42,0.07);
+  box-shadow: 0 4px 20px rgba(10,26,42,0.06);
+  display: flex; flex-direction: column; gap: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.test-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(10,26,42,0.12); }
+.test-dest {
+  background: linear-gradient(145deg,#0f3545,#0a1a2a);
+  border-color: rgba(201,168,106,0.2);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 56px rgba(10,26,42,0.3);
+}
+.test-dest:hover { transform: translateY(-14px); }
+.test-dest p { color: rgba(250,247,242,0.82); }
+.test-dest strong { color: var(--cream); }
+.test-dest span { color: rgba(250,247,242,0.5); }
+.test-comilla { font-family: 'Playfair Display', serif; font-size: 56px; color: rgba(201,168,106,0.2); line-height: 0.7; font-weight: 700; }
+.test-dest .test-comilla { color: rgba(201,168,106,0.35); }
+.test-card p { font-size: 14.5px; line-height: 1.8; color: var(--muted); margin: 0; font-style: italic; flex: 1; }
+.test-estrellas { font-size: 16px; color: var(--gold); letter-spacing: 2px; }
+.test-autor { display: flex; align-items: center; gap: 12px; }
+.test-av {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; color: rgba(255,255,255,0.95); flex-shrink: 0;
+}
+.test-autor strong { display: block; font-size: 13.5px; color: var(--navy); font-weight: 700; }
+.test-dest .test-autor strong { color: var(--cream); }
+.test-autor span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.test-nota { text-align: center; font-size: 12px; color: var(--muted); margin-top: 36px; }
+@media(max-width:900px){ .test-grid{ grid-template-columns:1fr; } .test-dest{ transform:none; } }
+
+/* LICENCIAS */
+.lic-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 24px; max-width: 700px; margin: 48px auto 0;
+}
+.lic-card {
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(250,247,242,0.1);
+  background: rgba(255,255,255,0.04);
+  padding: 22px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.lic-card:hover { border-color: rgba(201,168,106,0.4); transform: translateY(-4px); }
+.lic-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.lic-emoji { font-size: 34px; line-height: 1; }
+.lic-badge {
+  font-size: 11.5px; font-weight: 700;
+  padding: 4px 12px; border-radius: 50px;
+  background: rgba(111,207,151,0.15); color: #6fcf97;
+  border: 1px solid rgba(111,207,151,0.3);
+}
+.lic-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--cream); margin: 0 0 12px; }
+.lic-fila { display: flex; gap: 10px; font-size: 13px; margin-bottom: 6px; }
+.lic-label { color: rgba(250,247,242,0.4); min-width: 110px; flex-shrink: 0; }
+.lic-fila span:last-child { color: var(--cream); font-weight: 500; }
+.lic-num { font-family: 'Courier New', monospace; letter-spacing: 0.06em; color: var(--gold) !important; }
+@media(max-width:600px){ .lic-grid{ grid-template-columns:1fr; } }
+</style>
+
+<div class="divider"></div>
+
+<!-- BLOG -->
+<section class="section" id="blog">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label center" data-i18n="blog-label">Resources &amp; Education</div>
+    <h2 class="section-title center" data-i18n="blog-title">Learn, decide, and<br>protect what you love most</h2>
+    <p class="section-sub center" data-i18n="blog-sub">Articles and guides to help you make the best financial decisions for your family.</p>
+  </div>
+
+  <div class="blog-grid reveal">
+
+    <div class="blog-card" onclick="openPost('post1')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Seguros · Finanzas</div>
+        <div class="blog-title">Cómo elegir el seguro de vida ideal (sin cometer errores que arruinen el futuro de tu familia)</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Guía clara para entender qué seguro de vida realmente necesitas según tu etapa y objetivos.</div>
+        <div class="blog-date">25 enero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
       </div>
     </div>
 
-    <div class="calc-cta">
-      <p data-i18n="cta-text">Your rate today is the lowest it will ever be. Every month you wait, that rate goes up permanently. Let Yunersy find the best final expense policy for your age and budget — in minutes, at no cost.</p>
-      <a href="https://wa.me/19086774196?text=Hi%20Yunersy,%20I%20used%20the%20Final%20Expense%20calculator%20and%20want%20to%20get%20covered%20now." class="btn-wa" target="_blank">
-        <span>💬</span> <span data-i18n="cta-btn">Lock in my rate today — free consultation</span>
-      </a>
+    <div class="blog-card" onclick="openPost('post2')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Seguros</div>
+        <div class="blog-title">¿Cuánto seguro de vida necesitas realmente? (La respuesta te va a sorprender)</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">La mayoría de las familias hispanas están sub-aseguradas. Descubre cómo calcular la cobertura correcta.</div>
+        <div class="blog-date">31 enero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post3')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Finanzas</div>
+        <div class="blog-title">¿Qué es un IUL y por qué tantos latinos lo están usando?</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">La herramienta que combina protección y crecimiento financiero con beneficios fiscales únicos.</div>
+        <div class="blog-date">24 febrero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post4')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Seguros</div>
+        <div class="blog-title">5 errores al contratar un seguro de vida que cuestan caro</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Errores comunes que cometen las familias hispanas al elegir su cobertura y cómo evitarlos.</div>
+        <div class="blog-date">7 febrero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post5')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Finanzas · Familia</div>
+        <div class="blog-title">Cómo proteger a tu familia en USA aunque seas inmigrante</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Muchos creen que no pueden acceder a seguros por su estatus. Esto es lo que realmente puedes hacer.</div>
+        <div class="blog-date">20 febrero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post6')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Carrera · Seguros</div>
+        <div class="blog-title">Cómo convertirse en agente de seguros de vida en USA</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Todo lo que necesitas saber para empezar una carrera en seguros — sin experiencia previa.</div>
+        <div class="blog-date">10 febrero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post7')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Finanzas Personales</div>
+        <div class="blog-title">Cómo salir de deudas y empezar a construir patrimonio</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Un plan claro para familias hispanas que quieren dejar de deber y empezar a crecer financieramente.</div>
+        <div class="blog-date">18 febrero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post8')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Legado · Familia</div>
+        <div class="blog-title">El seguro de vida como herramienta de legado familiar</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Más allá de la protección, un seguro bien diseñado puede transferir riqueza generacional libre de impuestos.</div>
+        <div class="blog-date">14 febrero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post9')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Finanzas</div>
+        <div class="blog-title">Los errores financieros más comunes en familias hispanas</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Patrones que repetimos sin darnos cuenta y que nos impiden construir riqueza generacional.</div>
+        <div class="blog-date">22 febrero 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post10')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Carrera · Seguros</div>
+        <div class="blog-title">Cómo empezar una carrera en seguros de vida en USA (aunque no tengas experiencia)</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Una de las carreras más accesibles y con mayor potencial de ingresos en Estados Unidos. Te explico cómo entrar desde cero.</div>
+        <div class="blog-date">10 marzo 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post11')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Finanzas · IUL</div>
+        <div class="blog-title">IUL vs 401k: ¿cuál conviene más a las familias hispanas?</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Muchos hispanos no tienen acceso a un 401k de empleador. Descubre por qué el IUL puede ser una alternativa superior.</div>
+        <div class="blog-date">15 abril 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post12')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Familia · Legado</div>
+        <div class="blog-title">¿Qué le pasa a tu familia si el que más gana en casa falta de repente?</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">La pregunta que nadie quiere hacerse — pero que toda familia debe responder antes de que sea tarde.</div>
+        <div class="blog-date">15 mayo 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post13')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Finanzas · Familia</div>
+        <div class="blog-title">Cómo hablar de dinero en familia sin que termine en pelea</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">En nuestra cultura el dinero es tabú. Pero esa cultura del silencio financiero nos cuesta generaciones de riqueza.</div>
+        <div class="blog-date">20 junio 2026</div>
+        <div class="blog-link">Leer artículo →</div>
+      </div>
+    </div>
+
+
+    <div class="blog-card" onclick="openPost('post20')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Life Insurance</div>
+        <div class="blog-title">Life Insurance at 30 vs. 50: Why Starting Early Changes Everything</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">The difference in cost between starting at 30 and waiting until 50 is not just money — it's your family's entire financial future.</div>
+        <div class="blog-date">Jan 10, 2026</div>
+        <div class="blog-link">Read article →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post21')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Finance · IUL</div>
+        <div class="blog-title">IUL vs. 401(k): The Retirement Strategy Most Americans Overlook</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Most people default to their employer's plan without considering a powerful alternative that offers tax-free retirement and built-in life insurance.</div>
+        <div class="blog-date">Feb 5, 2026</div>
+        <div class="blog-link">Read article →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post22')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Life Insurance</div>
+        <div class="blog-title">5 Life Insurance Myths That Are Leaving Families Vulnerable</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">"It's too expensive." "I'm too young." "My job covers me." These myths could be costing your family everything.</div>
+        <div class="blog-date">Mar 1, 2026</div>
+        <div class="blog-link">Read article →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post23')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Final Expense</div>
+        <div class="blog-title">Final Expense Insurance: Why Waiting Could Cost Your Family Thousands</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Final expense insurance is one of the most overlooked policies — and one of the most important decisions a family can make.</div>
+        <div class="blog-date">Apr 2, 2026</div>
+        <div class="blog-link">Read article →</div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openPost('post24')">
+      <div class="blog-card-top">
+        <div class="blog-cat">Wealth · Legacy</div>
+        <div class="blog-title">How to Build Generational Wealth Starting With One Policy</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-desc">Generational wealth doesn't start with a million dollars. It starts with one smart decision that protects your family today and multiplies wealth for tomorrow.</div>
+        <div class="blog-date">May 5, 2026</div>
+        <div class="blog-link">Read article →</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENGLISH POST MODALS -->
+<div id="post20" class="post-overlay" onclick="closePostOnOverlay(event,'post20')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post20')">×</button>
+    <div class="post-cat">Life Insurance</div>
+    <h1 class="post-title">Life Insurance at 30 vs. 50: Why Starting Early Changes Everything</h1>
+    <div class="post-date">January 10, 2026</div>
+    <div class="post-content">
+      <p>There's a question I get asked all the time: "Is it too soon to think about life insurance?" My answer is always the same — the only time that's truly too soon is never. But waiting? That has a very real price.</p>
+      <h2>The Math That Changes Minds</h2>
+      <p>A healthy 30-year-old can get $500,000 in IUL coverage for roughly $150–$200 per month. The same coverage for a healthy 50-year-old costs $400–$600 per month — and that's if they qualify without health complications. Over 20 years, that difference adds up to tens of thousands of dollars in unnecessary premiums.</p>
+      <h2>It's Not Just About the Premium</h2>
+      <ul>
+        <li><strong>Lower premiums locked in for life</strong> — your rate is set at your current age and health</li>
+        <li><strong>More time for cash value to grow</strong> — the IUL's accumulation account has decades to compound</li>
+        <li><strong>Easier qualification</strong> — health conditions that develop in your 40s or 50s can make coverage more expensive or unavailable</li>
+        <li><strong>Longer protection</strong> — if you have young children, coverage from age 30 extends through their most vulnerable years</li>
+      </ul>
+      <h2>The Real Risk Is Waiting</h2>
+      <p>People don't skip life insurance because they can't afford it. They skip it because they don't think they need it yet. And then something changes — a health diagnosis, a job loss — and suddenly they're uninsurable or facing premiums they can't handle.</p>
+      <p><strong>Ready to see what your rate would be?</strong> <a href="https://wa.me/19086774196?text=Hi%20Yunersy,%20I%27d%20like%20a%20free%20life%20insurance%20quote." target="_blank">Message me for a free, no-pressure quote →</a></p>
     </div>
   </div>
 </div>
 
-<div class="calc-footer">
-  <p data-i18n="footer">*Monthly premium estimates based on approximate market averages for non-tobacco females. Actual rates vary by health, gender, insurer, and state. Results are illustrative. JCNay Vida Team · Licensed Agent NJ #3003419400 · FL #G365745</p>
+<div id="post21" class="post-overlay" onclick="closePostOnOverlay(event,'post21')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post21')">×</button>
+    <div class="post-cat">Finance · IUL</div>
+    <h1 class="post-title">IUL vs. 401(k): The Retirement Strategy Most Americans Overlook</h1>
+    <div class="post-date">February 5, 2026</div>
+    <div class="post-content">
+      <p>When people think about retirement savings, they think 401(k). It's the default — what HR sets up on day one. But for millions of Americans, especially self-employed workers, there's a more powerful alternative that very few people know about: the Indexed Universal Life policy.</p>
+      <h2>How a 401(k) Works</h2>
+      <p>You contribute pre-tax dollars, your money is invested in mutual funds, and when you retire you pay ordinary income tax on every dollar you withdraw. If the market drops, your balance drops. Required minimum distributions kick in at age 73 whether you need the money or not.</p>
+      <h2>How an IUL Works for Retirement</h2>
+      <ul>
+        <li><strong>0% floor:</strong> When the market drops, your cash value doesn't. You are protected from losses.</li>
+        <li><strong>Tax-free withdrawals:</strong> When structured correctly, you access cash value in retirement without paying income tax.</li>
+        <li><strong>No contribution limits:</strong> Unlike a 401(k) capped at $23,000/year, an IUL has no maximum.</li>
+        <li><strong>No required distributions:</strong> You access money on your terms, not the IRS's.</li>
+        <li><strong>Death benefit included:</strong> Your family is protected if something happens before retirement.</li>
+      </ul>
+      <h2>The Honest Comparison</h2>
+      <p>If your employer matches 401(k) contributions — take the match, it's free money. But after that, an IUL can be a superior vehicle for long-term tax-advantaged wealth building.</p>
+      <p><strong>Want to run the numbers?</strong> <a href="https://wa.me/19086774196?text=Hi%20Yunersy,%20I%27d%20like%20to%20compare%20IUL%20vs%20401k." target="_blank">Free consultation, no obligation →</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="post22" class="post-overlay" onclick="closePostOnOverlay(event,'post22')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post22')">×</button>
+    <div class="post-cat">Life Insurance</div>
+    <h1 class="post-title">5 Life Insurance Myths That Are Leaving Families Vulnerable</h1>
+    <div class="post-date">March 1, 2026</div>
+    <div class="post-content">
+      <p>Misinformation about life insurance is costing families their financial security. Here are the five myths I hear most often — and the truth behind each one.</p>
+      <h2>Myth 1: "It's too expensive."</h2>
+      <p>Most people overestimate the cost by 3–5 times. A healthy 35-year-old can get $250,000 of coverage for under $30/month. The real question isn't whether you can afford it — it's whether your family can afford for you not to have it.</p>
+      <h2>Myth 2: "I'm too young to need it."</h2>
+      <p>Young is exactly when you should get it. Premiums are lowest when you're healthy. Every year you wait, your rate increases — and your health could change, making coverage more expensive or unavailable.</p>
+      <h2>Myth 3: "My job covers me."</h2>
+      <p>Employer-provided coverage is typically 1–2x your salary — far below the recommended 10–15x. And the moment you leave that job? The coverage ends. You need a policy you own.</p>
+      <h2>Myth 4: "I don't need it if I'm single."</h2>
+      <p>Single people have final expenses, debts, and often aging parents who depend on them. Buying now locks in low rates for when you do have dependents.</p>
+      <h2>Myth 5: "Life insurance is only about death."</h2>
+      <p>Modern policies like IUL include living benefits — cash value you can access during your lifetime for retirement, emergencies, or investment. It's about building security while you're alive.</p>
+      <p><strong>Don't let myths cost your family.</strong> <a href="https://wa.me/19086774196?text=Hi%20Yunersy,%20I%20have%20questions%20about%20life%20insurance." target="_blank">Free consultation →</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="post23" class="post-overlay" onclick="closePostOnOverlay(event,'post23')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post23')">×</button>
+    <div class="post-cat">Final Expense</div>
+    <h1 class="post-title">Final Expense Insurance: Why Waiting Could Cost Your Family Thousands</h1>
+    <div class="post-date">April 2, 2026</div>
+    <div class="post-content">
+      <p>The average funeral in the United States costs between $8,000 and $15,000. That bill arrives at the worst possible moment — when your family is grieving, exhausted, and completely unprepared for a financial burden of that size. Final expense insurance exists to make sure that burden never falls on the people you love.</p>
+      <h2>What Is Final Expense Insurance?</h2>
+      <p>It's permanent whole life insurance designed to cover end-of-life costs — funeral services, burial or cremation, outstanding medical bills. Policies typically range from $5,000 to $30,000. Unlike term insurance, it doesn't expire and premiums never increase.</p>
+      <h2>The Real Cost of Waiting</h2>
+      <p>Final expense insurance is priced by your age at application. For $20,000 of coverage:</p>
+      <ul>
+        <li>At age 50: approximately $45–55/month</li>
+        <li>At age 60: approximately $70–90/month</li>
+        <li>At age 70: approximately $120–160/month</li>
+        <li>At age 80: significantly higher, with possible health restrictions</li>
+      </ul>
+      <p>Every year you wait adds to your monthly cost — for the same coverage. Use our Final Expense Calculator above to see your exact numbers.</p>
+      <h2>Who Should Consider This?</h2>
+      <p>Adults over 50 who want to protect family from funeral costs, people who may not qualify for larger policies due to health, and anyone wanting guaranteed coverage without a medical exam.</p>
+      <p><strong>Want to see your exact rate?</strong> <a href="https://wa.me/19086774196?text=Hi%20Yunersy,%20I%27d%20like%20a%20final%20expense%20insurance%20quote." target="_blank">Message me for a free quote →</a></p>
+    </div>
+  </div>
+</div>
+
+<div id="post24" class="post-overlay" onclick="closePostOnOverlay(event,'post24')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post24')">×</button>
+    <div class="post-cat">Wealth · Legacy</div>
+    <h1 class="post-title">How to Build Generational Wealth Starting With One Policy</h1>
+    <div class="post-date">May 5, 2026</div>
+    <div class="post-content">
+      <p>Generational wealth sounds like something reserved for the ultra-rich. But it starts with a decision, not a fortune — and one of the most powerful vehicles for building it is a life insurance policy.</p>
+      <h2>What Is Generational Wealth, Really?</h2>
+      <p>Simply put: assets that transfer from one generation to the next, giving the next generation a head start the previous one didn't have. The difference between your children starting at zero — like you did — and starting with a safety net, an education fund, or seed capital for their own dreams.</p>
+      <h2>Why Life Insurance Is the Foundation</h2>
+      <ul>
+        <li><strong>The death benefit passes tax-free.</strong> Unlike most inherited assets, life insurance proceeds are received by beneficiaries free of federal income tax.</li>
+        <li><strong>It protects the wealth you're building.</strong> If something happens to you early, the death benefit immediately creates the legacy you intended to build over decades.</li>
+        <li><strong>Cash value grows tax-advantaged.</strong> An IUL's cash value grows linked to market indexes, protected from losses, and can be accessed tax-free for retirement or education.</li>
+      </ul>
+      <h2>A Simple Example</h2>
+      <p>A 35-year-old contributes $400/month into a properly structured IUL. Over 30 years, their cash value can grow to $300,000–$500,000 — accessible tax-free in retirement. Throughout those 30 years, their family has a $500,000+ death benefit. At passing, the remaining benefit goes to their children — tax-free. One policy. One decision. One generation of intentional action.</p>
+      <p><strong>Ready to start building yours?</strong> <a href="https://wa.me/19086774196?text=Hi%20Yunersy,%20I%27d%20like%20to%20learn%20about%20building%20generational%20wealth." target="_blank">Schedule your free consultation →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- POST MODALS -->
+<div class="post-overlay" id="post1" onclick="closePostOnOverlay(event, 'post1')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post1')">×</button>
+    <div class="post-cat">Seguros · Finanzas</div>
+    <h1 class="post-title">Cómo elegir el seguro de vida ideal (sin cometer errores que arruinen el futuro de tu familia)</h1>
+    <div class="post-date">25 de enero, 2026</div>
+    <div class="post-content">
+      <p>Hablar de seguro de vida no es hablar de muerte. Es hablar de amor, responsabilidad y visión financiera.</p>
+      <p>La mayoría de las familias latinas en Estados Unidos trabajan duro… pero toman decisiones financieras sin estrategia. Y cuando se trata de proteger ingresos, muchas veces eligen mal o simplemente no eligen nada.</p>
+      <h2>1. Primero entiende tu objetivo</h2>
+      <p>Antes de comparar precios, pregúntate: ¿Solo quiero cubrir gastos funerarios? ¿Quiero reemplazar ingresos si algo me pasa? ¿Quiero proteger y al mismo tiempo acumular dinero? ¿Quiero crear un fondo libre de impuestos para el futuro?</p>
+      <p>Si no tienes claridad en esto, cualquier póliza te va a parecer buena… y ese es el error.</p>
+      <h2>2. Conoce los tipos principales</h2>
+      <h3>🔹 Seguro de Término (Term Life)</h3>
+      <p>Es el más económico al inicio. Funciona por un período específico (10, 20 o 30 años). <strong>Ideal si tu prioridad es protección temporal.</strong> No acumula dinero. Al terminar el término, puedes quedarte sin cobertura o pagar mucho más.</p>
+      <h3>🔹 Seguro Permanente (Whole Life)</h3>
+      <p>Dura toda la vida y acumula valor en efectivo. Protección permanente y ahorro garantizado, pero con menos flexibilidad y crecimiento más conservador.</p>
+      <h3>🔹 IUL – Indexed Universal Life</h3>
+      <p>Combina protección de por vida, acumulación de dinero, crecimiento vinculado al S&P 500, piso 0% (no pierdes cuando el mercado cae) y beneficios fiscales. No es magia. Es estrategia financiera bien estructurada.</p>
+      <h2>3. Calcula cuánto realmente necesitas</h2>
+      <p>Entre 10 y 15 veces tu ingreso anual es un buen punto de partida. Si ganas $60,000 al año, una cobertura de $100,000 probablemente no es suficiente.</p>
+      <h2>Conclusión</h2>
+      <p>Elegir el seguro de vida ideal no se trata de comprar algo. Se trata de <strong>diseñar un plan</strong>. Protección + crecimiento + ventajas fiscales. Esa combinación puede cambiar el futuro de una familia.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><strong>¿Quieres una consulta gratuita?</strong> Escríbenos por WhatsApp al <a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">(908) 677-4196</a> y analizamos tu situación sin compromiso.</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post2" onclick="closePostOnOverlay(event, 'post2')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post2')">×</button>
+    <div class="post-cat">Seguros</div>
+    <h1 class="post-title">¿Cuánto seguro de vida necesitas realmente?</h1>
+    <div class="post-date">31 de enero, 2026</div>
+    <div class="post-content">
+      <p>La mayoría de las familias hispanas están sub-aseguradas. No porque no quieran protegerse, sino porque nadie les explicó cómo calcular la cobertura correcta.</p>
+      <h2>La regla básica</h2>
+      <p>Entre <strong>10 y 15 veces tu ingreso anual</strong> es el punto de partida recomendado por la mayoría de planificadores financieros.</p>
+      <h2>Factores que debes considerar</h2>
+      <ul>
+        <li>¿Cuántos años de ingresos necesita reemplazar tu familia?</li>
+        <li>¿Cuánta deuda tienes (hipoteca, autos, tarjetas)?</li>
+        <li>¿Tus hijos irán a la universidad?</li>
+        <li>¿Tu cónyuge trabaja o depende totalmente de ti?</li>
+        <li>¿Tienes padres u otros dependientes?</li>
+      </ul>
+      <h2>Un ejemplo real</h2>
+      <p>Si ganas $50,000 al año, tienes una hipoteca de $200,000, dos hijos y tu cónyuge no trabaja, probablemente necesitas entre $700,000 y $1,000,000 de cobertura. Una póliza de $100,000 no protege realmente a tu familia.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><strong>¿Quieres calcular tu cobertura ideal?</strong> Escríbenos por WhatsApp al <a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">(908) 677-4196</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post3" onclick="closePostOnOverlay(event, 'post3')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post3')">×</button>
+    <div class="post-cat">Finanzas</div>
+    <h1 class="post-title">¿Qué es un IUL y por qué tantos latinos lo están usando?</h1>
+    <div class="post-date">24 de febrero, 2026</div>
+    <div class="post-content">
+      <p>Un IUL (Indexed Universal Life) es una estrategia financiera que combina protección de vida, crecimiento indexado y beneficios fiscales en una sola herramienta.</p>
+      <h2>¿Cómo funciona?</h2>
+      <p>Tu dinero crece vinculado a un índice bursátil como el S&P 500. Cuando el mercado sube, tú ganas. Cuando el mercado baja, tienes un <strong>piso del 0%</strong> — no pierdes nada.</p>
+      <h2>Los 3 beneficios principales</h2>
+      <ul>
+        <li><strong>Protección:</strong> Tu familia recibe un beneficio libre de impuestos si algo te pasa.</li>
+        <li><strong>Crecimiento:</strong> Tu dinero crece con el mercado sin el riesgo de perder.</li>
+        <li><strong>Acceso:</strong> Puedes acceder a tu dinero en vida, libre de impuestos, para retiro, emergencias o inversiones.</li>
+      </ul>
+      <h2>¿Por qué los latinos lo están usando?</h2>
+      <p>Porque es una herramienta que hace todo a la vez: protege a la familia, acumula riqueza y crea un retiro libre de impuestos. Para familias que no tienen acceso a grandes planes de inversión corporativos, el IUL puede ser su propio "plan de retiro privado".</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><strong>¿Quieres saber si un IUL es para ti?</strong> <a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">Escríbenos gratis por WhatsApp</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post4" onclick="closePostOnOverlay(event, 'post4')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post4')">×</button>
+    <div class="post-cat">Seguros</div>
+    <h1 class="post-title">5 errores al contratar un seguro de vida que cuestan caro</h1>
+    <div class="post-date">7 de febrero, 2026</div>
+    <div class="post-content">
+      <h2>Error 1: Comprar solo por precio</h2>
+      <p>El seguro más barato rara vez es el más estratégico. Un seguro mal diseñado puede costarte mucho más a largo plazo.</p>
+      <h2>Error 2: Comprar muy poco</h2>
+      <p>Muchas familias compran $50,000 o $100,000 creyendo que es suficiente. Para la mayoría de familias con hijos y deudas, ese monto no alcanza para nada.</p>
+      <h2>Error 3: No entender lo que compraron</h2>
+      <p>Si tu agente no pudo explicarte claramente cómo funciona tu póliza en 5 minutos, hay un problema.</p>
+      <h2>Error 4: Esperar demasiado</h2>
+      <p>A los 30 años un seguro cuesta la mitad que a los 45. Cada año que esperas, pagas más y calificas con más restricciones.</p>
+      <h2>Error 5: No revisar la póliza</h2>
+      <p>Tu vida cambia. Tu seguro debe ajustarse. Una póliza que tenía sentido a los 28 puede no ser suficiente a los 40 con hijos y una hipoteca.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">Habla con nosotros gratis</a> para revisar tu situación actual.</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post5" onclick="closePostOnOverlay(event, 'post5')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post5')">×</button>
+    <div class="post-cat">Finanzas · Familia</div>
+    <h1 class="post-title">Cómo proteger a tu familia en USA aunque seas inmigrante</h1>
+    <div class="post-date">20 de febrero, 2026</div>
+    <div class="post-content">
+      <p>Uno de los mitos más dañinos en la comunidad hispana es creer que no puedes acceder a seguros de vida por tu estatus migratorio. Eso no es cierto.</p>
+      <h2>¿Qué necesitas para calificar?</h2>
+      <ul>
+        <li>ITIN o Seguro Social</li>
+        <li>Residencia en USA</li>
+        <li>Pasar el examen médico (en muchos casos solo preguntas)</li>
+      </ul>
+      <h2>¿Qué tipos de seguros están disponibles?</h2>
+      <p>Muchas compañías aseguradoras trabajan con residentes, incluso sin ciudadanía. Los seguros IUL, term life y whole life están disponibles para la mayoría de personas con ITIN.</p>
+      <h2>Por qué es importante actuar ahora</h2>
+      <p>Si algo te pasa sin un seguro, tu familia queda desprotegida. Sin ingresos, sin cobertura de deudas, sin un plan. Un seguro es el acto más responsable que puedes hacer por las personas que amas.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><strong>¿No sabes si calificas?</strong> <a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">Escríbenos y te orientamos gratis.</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post6" onclick="closePostOnOverlay(event, 'post6')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post6')">×</button>
+    <div class="post-cat">Carrera · Seguros</div>
+    <h1 class="post-title">Cómo convertirse en agente de seguros de vida en USA</h1>
+    <div class="post-date">10 de febrero, 2026</div>
+    <div class="post-content">
+      <p>La industria de seguros de vida es una de las pocas carreras en USA donde puedes empezar desde cero, sin experiencia, y construir un ingreso de 6 cifras en pocos años.</p>
+      <h2>Paso 1: Obtén tu licencia</h2>
+      <p>Cada estado tiene su propio proceso. En general: toma el curso pre-licencia (40 horas aprox.), pasa el examen estatal y aplica a la licencia. Costo total: entre $100 y $300.</p>
+      <h2>Paso 2: Únete a una agencia</h2>
+      <p>No necesitas empezar solo. Unirte a una agencia te da entrenamiento, herramientas y un sistema probado.</p>
+      <h2>Paso 3: Especialízate</h2>
+      <p>Los agentes que se especializan en IUL y estrategias de retiro ganan significativamente más que los generalistas.</p>
+      <h2>¿Por qué con JCNay Vida Team?</h2>
+      <p>Te capacitamos, te acompañamos y te damos las herramientas para construir tu negocio desde el día uno, en español.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><a href="https://wa.me/19086774196?text=Hola,%20me%20interesa%20unirme%20al%20equipo%20JCNay%20Vida" style="color:#a07840" target="_blank">Escríbenos para saber más sobre unirte al equipo →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post7" onclick="closePostOnOverlay(event, 'post7')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post7')">×</button>
+    <div class="post-cat">Finanzas Personales</div>
+    <h1 class="post-title">Cómo salir de deudas y empezar a construir patrimonio</h1>
+    <div class="post-date">18 de febrero, 2026</div>
+    <div class="post-content">
+      <p>Muchas familias hispanas ganan bien pero no avanzan porque el dinero se va en deudas. Aquí un plan claro.</p>
+      <h2>Paso 1: Conoce exactamente lo que debes</h2>
+      <p>Escribe todas tus deudas: monto, tasa de interés y pago mínimo. La mayoría de personas no saben exactamente cuánto deben.</p>
+      <h2>Paso 2: El método avalancha</h2>
+      <p>Paga los mínimos en todas y destina el dinero extra a la deuda con mayor tasa de interés. Esto te ahorra más dinero a largo plazo.</p>
+      <h2>Paso 3: Corta el ciclo</h2>
+      <p>Mientras pagas deudas, deja de crear deudas nuevas. No es fácil, pero es indispensable.</p>
+      <h2>Paso 4: Empieza a proteger mientras pagas</h2>
+      <p>Un seguro de vida no espera a que estés libre de deudas. Si algo te pasa mientras tienes deudas, tu familia hereda la situación. Protégete desde hoy.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">Habla con nosotros para crear tu plan financiero personalizado →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post8" onclick="closePostOnOverlay(event, 'post8')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post8')">×</button>
+    <div class="post-cat">Legado · Familia</div>
+    <h1 class="post-title">El seguro de vida como herramienta de legado familiar</h1>
+    <div class="post-date">14 de febrero, 2026</div>
+    <div class="post-content">
+      <p>El mayor regalo que puedes darle a tus hijos no es dinero. Es un sistema que los protege aunque tú no estés.</p>
+      <h2>¿Qué es el legado financiero?</h2>
+      <p>Es la transferencia de riqueza de una generación a la siguiente. Y un seguro de vida permanente bien diseñado es una de las herramientas más eficientes para lograrlo.</p>
+      <h2>Por qué el IUL es ideal para legado</h2>
+      <ul>
+        <li>El beneficio de muerte se paga libre de impuestos</li>
+        <li>El valor en efectivo puede transferirse en vida</li>
+        <li>Puedes diseñarlo para que tus hijos sean los beneficiarios</li>
+        <li>Protege el patrimonio del impuesto al patrimonio (estate tax)</li>
+      </ul>
+      <h2>La diferencia generacional</h2>
+      <p>Familias que no planifican dejan deudas. Familias que sí planifican dejan herencias. La diferencia es una decisión a tiempo.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">Diseña el legado de tu familia con nosotros →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="post-overlay" id="post9" onclick="closePostOnOverlay(event, 'post9')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post9')">×</button>
+    <div class="post-cat">Finanzas</div>
+    <h1 class="post-title">Los errores financieros más comunes en familias hispanas</h1>
+    <div class="post-date">22 de febrero, 2026</div>
+    <div class="post-content">
+      <p>No es falta de trabajo. Es falta de educación financiera. Estos son los patrones que más vemos y que más daño hacen.</p>
+      <h2>Error 1: Guardar efectivo en casa</h2>
+      <p>El dinero bajo el colchón pierde valor por la inflación. Necesita trabajar para ti.</p>
+      <h2>Error 2: No tener seguro de vida</h2>
+      <p>El 60% de las familias hispanas no tiene seguro de vida. Si el principal proveedor falta, la familia queda en crisis inmediata.</p>
+      <h2>Error 3: No planificar el retiro</h2>
+      <p>Muchos hispanos dependen del Social Security como único plan de retiro. Eso no es suficiente.</p>
+      <h2>Error 4: Evitar hablar de dinero</h2>
+      <p>En nuestra cultura, el dinero es un tema tabú. Pero esa cultura del silencio financiero nos cuesta generaciones de riqueza.</p>
+      <h2>Error 5: No tener un plan</h2>
+      <p>No necesitas ser rico para planificar. Necesitas planificar para ser rico. Una hora con un asesor financiero puede cambiar el rumbo de tu familia.</p>
+      <p style="margin-top:32px;padding:20px;background:#faf7f2;border-left:3px solid #c9a86a"><a href="https://wa.me/19086774196" style="color:#a07840" target="_blank">Agenda tu consulta gratuita hoy →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- POST 10 — CARRERA EN SEGUROS -->
+<div id="post10" class="post-overlay" onclick="closePostOnOverlay(event,'post10')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post10')">×</button>
+    <div class="post-cat">Carrera · Seguros</div>
+    <h1 class="post-title">Cómo empezar una carrera en seguros de vida en USA (aunque no tengas experiencia)</h1>
+    <div class="post-date">10 de marzo, 2026</div>
+    <div class="post-content">
+      <p>La industria de seguros de vida es una de las pocas en Estados Unidos donde puedes comenzar desde cero, sin título universitario, sin experiencia previa, y construir un ingreso de seis cifras en pocos años.</p>
+      <p>Lo sé porque yo lo viví. Y si estás leyendo esto, quizás esta carrera también es para ti.</p>
+      <h2>¿Por qué los seguros de vida?</h2>
+      <p>Porque combina tres cosas que pocas carreras ofrecen juntas:</p>
+      <ul>
+        <li><strong>Propósito real:</strong> ayudas a familias a proteger lo más importante en su vida.</li>
+        <li><strong>Ingresos sin techo:</strong> no hay salario fijo que te limite. Ganas según tu esfuerzo.</li>
+        <li><strong>Libertad:</strong> trabajas desde casa, manejas tu horario, construyes tu propio negocio.</li>
+      </ul>
+      <h2>Paso 1: Obtén tu licencia estatal</h2>
+      <ul>
+        <li>Toma el curso pre-licencia (20 a 40 horas, disponible en línea)</li>
+        <li>Presenta el examen estatal de seguros de vida</li>
+        <li>Aplica a la licencia con el Departamento de Seguros de tu estado</li>
+      </ul>
+      <p>El costo total oscila entre $100 y $350. En New Jersey y Florida el proceso toma entre 4 y 8 semanas si te enfocas.</p>
+      <h2>Paso 2: Únete a una agencia con sistema</h2>
+      <p>No empieces solo. Necesitas un sistema de ventas probado, acceso a múltiples compañías, mentoría de alguien que ya recorrió el camino, y materiales en español si es tu idioma principal.</p>
+      <h2>Paso 3: Especialízate en IUL y protección familiar</h2>
+      <p>Los agentes especializados ganan significativamente mejor. El IUL es uno de los productos más completos y mejor comisionados del mercado — y muy pocos agentes lo entienden de verdad. Dominar el IUL te diferencia desde el primer año.</p>
+      <h2>¿Cuánto se puede ganar?</h2>
+      <p>Un agente nuevo enfocado puede ganar entre $3,000 y $6,000 al mes en su primer año. Un agente con experiencia y su propio equipo puede superar los $10,000 mensuales. No hay límite real.</p>
+      <h2>¿Esto es para ti?</h2>
+      <ul>
+        <li>Quieres ingresos que reflejen tu esfuerzo, no un salario fijo</li>
+        <li>Te importa ayudar a tu comunidad hispana a proteger su futuro</li>
+        <li>Buscas flexibilidad para trabajar desde casa</li>
+        <li>Estás dispuesto a aprender y aplicar lo que aprendes</li>
+      </ul>
+      <p><strong>¿Quieres saber más sobre unirte al equipo JCNay Vida?</strong> <a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20me%20interesa%20la%20carrera%20en%20seguros." target="_blank">Escríbeme por WhatsApp →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- POST 11 — IUL VS 401K -->
+<div id="post11" class="post-overlay" onclick="closePostOnOverlay(event,'post11')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post11')">×</button>
+    <div class="post-cat">Finanzas · IUL</div>
+    <h1 class="post-title">IUL vs 401k: ¿cuál conviene más a las familias hispanas?</h1>
+    <div class="post-date">15 de abril, 2026</div>
+    <div class="post-content">
+      <p>La realidad de muchas familias hispanas en USA: trabajo propio, empleo sin beneficios, o ingresos mixtos que hacen del 401k una opción limitada o imposible. Ahí es donde entra el IUL.</p>
+      <h2>¿Qué es un 401k?</h2>
+      <p>Plan de retiro patrocinado por tu empleador. Contribuyes antes de impuestos, el dinero crece con el mercado, y pagas impuestos cuando retiras en el retiro. Si tu empleador hace matching, es una ventaja real.</p>
+      <h2>¿Qué es un IUL?</h2>
+      <p>El Indexed Universal Life es un seguro de vida permanente que acumula valor en efectivo vinculado al S&P 500, con tres ventajas clave:</p>
+      <ul>
+        <li><strong>Piso del 0%:</strong> cuando el mercado cae, tú no pierdes.</li>
+        <li><strong>Retiros libres de impuestos</strong> bajo la estructura correcta.</li>
+        <li><strong>Protección incluida:</strong> tu familia recibe un beneficio libre de impuestos si algo te pasa.</li>
+      </ul>
+      <h2>La comparación directa</h2>
+      <ul>
+        <li><strong>Impuestos al retirar:</strong> 401k sí paga · IUL no paga</li>
+        <li><strong>Protección para la familia:</strong> 401k no tiene · IUL sí incluye</li>
+        <li><strong>Pérdidas por mercado:</strong> 401k puede perder · IUL tiene piso del 0%</li>
+        <li><strong>Disponible sin empleador:</strong> 401k depende del trabajo · IUL es independiente</li>
+      </ul>
+      <h2>¿Cuándo conviene el 401k?</h2>
+      <p>Si tu empleador hace matching, aprovéchalo hasta el límite. Es dinero gratis que no deberías dejar sobre la mesa.</p>
+      <h2>La conclusión honesta</h2>
+      <p>No son enemigos — pueden complementarse. Pero para muchas familias hispanas sin acceso a un buen 401k, el IUL bien estructurado puede ser su plan de retiro privado más poderoso.</p>
+      <p><strong>¿Quieres saber si un IUL tiene sentido para ti?</strong> <a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20quiero%20saber%20si%20un%20IUL%20me%20conviene." target="_blank">Escríbeme gratis por WhatsApp →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- POST 12 — QUÉ PASA SI EL PROVEEDOR FALTA -->
+<div id="post12" class="post-overlay" onclick="closePostOnOverlay(event,'post12')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post12')">×</button>
+    <div class="post-cat">Familia · Legado</div>
+    <h1 class="post-title">¿Qué le pasa a tu familia si el que más gana en casa falta de repente?</h1>
+    <div class="post-date">15 de mayo, 2026</div>
+    <div class="post-content">
+      <p>Es la pregunta que nadie quiere hacerse. Pero si tienes personas que dependen de ti económicamente, es la pregunta más importante que debes responder — antes de que la vida te la haga ella sola.</p>
+      <h2>La realidad que enfrentan las familias</h2>
+      <p>Cuando el principal proveedor falta sin un plan, esto es lo que ocurre en los primeros 90 días:</p>
+      <ul>
+        <li>Los ingresos se detienen de inmediato</li>
+        <li>Las cuentas, la renta o hipoteca siguen llegando</li>
+        <li>Los ahorros (si existen) se agotan en meses</li>
+        <li>Los hijos ven interrumpida su educación o estabilidad</li>
+        <li>El cónyuge enfrenta decisiones financieras en el peor momento emocional</li>
+      </ul>
+      <h2>¿Cuánto tiempo sobreviviría tu familia con tus ahorros actuales?</h2>
+      <p>La mayoría de las familias hispanas tiene ahorros para cubrir entre 1 y 3 meses de gastos. ¿Qué pasa después?</p>
+      <h2>Lo que un seguro de vida bien diseñado hace</h2>
+      <ul>
+        <li>Un pago libre de impuestos que cubre años de ingresos perdidos</li>
+        <li>Dinero para pagar la hipoteca o renta sin presión</li>
+        <li>Fondos para la educación de tus hijos</li>
+        <li>Tiempo para que tu familia se reorganice sin urgencia económica</li>
+      </ul>
+      <h2>El costo de esperar</h2>
+      <p>A los 30 años, un seguro puede costar menos que tu suscripción de streaming al mes. A los 45, ese mismo nivel de cobertura cuesta dos o tres veces más. Cada año que esperas, pagas más por menos.</p>
+      <p><strong>¿Hablamos?</strong> <a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20quiero%20hablar%20sobre%20proteger%20a%20mi%20familia." target="_blank">Escríbeme por WhatsApp al (908) 677-4196 →</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- POST 13 — HABLAR DE DINERO EN FAMILIA -->
+<div id="post13" class="post-overlay" onclick="closePostOnOverlay(event,'post13')">
+  <div class="post-modal">
+    <button class="post-close" onclick="closePost('post13')">×</button>
+    <div class="post-cat">Finanzas · Familia</div>
+    <h1 class="post-title">Cómo hablar de dinero en familia sin que termine en pelea</h1>
+    <div class="post-date">20 de junio, 2026</div>
+    <div class="post-content">
+      <p>En la cultura hispana, hablar de dinero en casa es casi un tabú. El resultado: generaciones enteras que toman decisiones financieras sin comunicación, sin plan, y sin estrategia compartida. Y esa cultura del silencio financiero nos cuesta mucho.</p>
+      <h2>¿Por qué nos cuesta tanto hablar de dinero?</h2>
+      <ul>
+        <li>Creemos que hablar de lo que ganamos es presumir o crear envidia</li>
+        <li>Asociamos el dinero con conflicto — porque así lo vimos en casa</li>
+        <li>Tenemos vergüenza de admitir que no sabemos cómo manejarlo</li>
+        <li>Pensamos que es un tema de adultos que los hijos no deben escuchar</li>
+      </ul>
+      <h2>Cómo empezar la conversación</h2>
+      <p>No tienes que hablar de números exactos. Estas preguntas son un buen punto de partida:</p>
+      <ul>
+        <li><em>"¿Qué pasaría con nuestra familia si yo no pudiera trabajar mañana?"</em></li>
+        <li><em>"¿Tienes claro a dónde va nuestro dinero cada mes?"</em></li>
+        <li><em>"¿Qué quieres que les dejemos a nuestros hijos?"</em></li>
+        <li><em>"¿Tienes miedo de que no tengamos suficiente para el retiro?"</em></li>
+      </ul>
+      <p>Estas preguntas abren conversaciones — no peleas. Son sobre metas, no sobre culpas.</p>
+      <h2>Involucra a tus hijos desde temprano</h2>
+      <p>Los niños que crecen viendo a sus padres hablar de dinero con calma desarrollan una relación sana con las finanzas. "Estamos ahorrando para X" o "decidimos no gastar en esto porque tenemos una meta" son lecciones que valen más que cualquier clase.</p>
+      <h2>El seguro de vida como conversación de amor</h2>
+      <p>"Si algo me pasa, quiero que estén bien" es la frase más poderosa que un proveedor puede decirle a su familia — y un seguro bien diseñado es cómo lo demuestras con acción.</p>
+      <p><strong>¿Quieres que te ayude a empezar esta conversación?</strong> <a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20quiero%20hablar%20sobre%20planificaci%C3%B3n%20financiera%20familiar." target="_blank">Escríbeme por WhatsApp →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+
+<!-- CALIFICACION CTA -->
+<section id="calificacion" style="background:linear-gradient(140deg,#0a1a2a 0%,#0f3545 60%,#0a2218 100%);padding:80px 40px;text-align:center">
+  <div style="max-width:820px;margin:0 auto">
+    <div style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="qual-eyebrow">Free Qualification — 2 Minutes</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,42px);color:var(--cream);line-height:1.2;margin:0 0 16px" data-i18n="qual-title">Find out if you qualify<br><em style="font-style:italic;color:var(--gold)">and what coverage fits your family</em></h2>
+    <p style="font-size:16px;color:rgba(250,247,242,0.65);max-width:560px;margin:0 auto 36px;line-height:1.75" data-i18n="qual-sub">Complete our qualification form and Yunersy will review your information and contact you within 24 hours with your personalized options — at no cost, no commitment.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:520px;margin:0 auto 36px;text-align:left">
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(250,247,242,0.8)"><span style="color:#6fcf97;font-size:16px;font-weight:700">✓</span><span data-i18n="qual-check1">No medical exam initially</span></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(250,247,242,0.8)"><span style="color:#6fcf97;font-size:16px;font-weight:700">✓</span><span data-i18n="qual-check2">Options from $30/mo</span></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(250,247,242,0.8)"><span style="color:#6fcf97;font-size:16px;font-weight:700">✓</span><span data-i18n="qual-check3">Personalized plan in 24 hrs</span></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(250,247,242,0.8)"><span style="color:#6fcf97;font-size:16px;font-weight:700">✓</span><span data-i18n="qual-check4">IUL, Term, or Final Expense</span></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(250,247,242,0.8)"><span style="color:#6fcf97;font-size:16px;font-weight:700">✓</span><span data-i18n="qual-check5">100% free — no obligation</span></div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(250,247,242,0.8)"><span style="color:#6fcf97;font-size:16px;font-weight:700">✓</span><span data-i18n="qual-check6">In English or Spanish</span></div>
+    </div>
+
+    <a href="https://jcynay0206.github.io/calificacion" target="_blank"
+      style="display:inline-flex;align-items:center;gap:12px;padding:18px 48px;background:linear-gradient(135deg,var(--gold),#e3cfa3);color:var(--navy);font-weight:800;font-size:17px;border-radius:50px;text-decoration:none;box-shadow:0 8px 32px rgba(201,168,106,0.35)"
+      onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 40px rgba(201,168,106,0.5)'"
+      onmouseout="this.style.transform='none';this.style.boxShadow='0 8px 32px rgba(201,168,106,0.35)'">
+      <span>✅</span>
+      <span data-i18n="qual-btn">Find out if I qualify now</span>
+    </a>
+
+    <p style="font-size:12px;color:rgba(250,247,242,0.35);margin-top:16px" data-i18n="qual-note">Takes about 2 minutes · Your information is private and only shared with Yunersy</p>
+  </div>
+</section>
+
+<!-- CALCULADORAS -->
+<div class="divider"></div>
+<section class="section section-alt" id="calculadoras">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label center" data-i18n="calc-label">Free Tools</div>
+    <h2 class="section-title center" data-i18n="calc-title">Financial calculators<br>to make better decisions</h2>
+    <p class="section-sub center" data-i18n="calc-sub">Interactive tools so you understand exactly how much you need and how much your money can grow.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1100px;margin:60px auto 0" class="reveal">
+
+    <a href="https://jcynay0206.github.io/escudo-financiero" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">🛡️</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c1-title">Financial Shield</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c1-desc">Calculate how much life insurance coverage your family needs based on your income, debts, and dependents.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px" data-i18n="calc-now">Calculate now →</div>
+      </div>
+    </a>
+
+    <a href="https://jcynay0206.github.io/final-expense" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">💸</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c-fe-title">Final Expense</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c-fe-desc">See exactly how much more your monthly premium costs if you wait — every year you delay, the rate goes up permanently.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px" data-i18n="calc-now">Calculate now →</div>
+      </div>
+    </a>
+
+    <a href="https://jcynay0206.github.io/calculadora-universitaria" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">🎓</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c2-title">College Fund</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c2-desc">Discover how much you need to save today to cover your children's college without going into debt.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px" data-i18n="calc-now">Calculate now →</div>
+      </div>
+    </a>
+
+
+    <a href="https://jcynay0206.github.io/calculadora-iul" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">📈</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c4-title">IUL Projection</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c4-desc">Simulate how your money would grow in an IUL — with the 0% floor and S&P 500 upside potential.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px">Calcular ahora →</div>
+      </div>
+    </a>
+
+    <a href="https://jcynay0206.github.io/landing-seguros" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">🏦</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c5-title">IUL vs. Bank</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c5-desc">How much more would you have earned in an IUL vs. a bank account over the last 10 years? The numbers will surprise you.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px" data-i18n="calc-compare">View comparison →</div>
+      </div>
+    </a>
+
+    <a href="https://jcynay0206.github.io/Banco-IUL" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">📊</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c6-title">IUL vs. Bank — Min to Max</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c6-desc">See your money grow from the worst to the best IUL scenario vs. a savings account. Even minimum growth beats the bank.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px" data-i18n="calc-now">Calculate now →</div>
+      </div>
+    </a>
+
+    <a href="https://jcynay0206.github.io/mortgage-protection" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">🏠</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c7-title">Mortgage Protection</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c7-desc">If something happens to you, would your family keep the house? Calculate exactly how much coverage your mortgage needs.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px" data-i18n="calc-now">Calculate now →</div>
+      </div>
+    </a>
+
+    <a href="https://jcynay0206.github.io/calculadora-d-i-m-e" target="_blank" style="text-decoration:none">
+      <div style="background:white;padding:36px 32px;border-top:3px solid transparent;transition:all 0.3s;cursor:pointer">
+        <div style="font-size:40px;margin-bottom:16px">🛡️</div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0a1a2a;margin-bottom:10px" data-i18n="calc-c8-title">How Much Do I Need?</div>
+        <div style="font-size:13px;color:#6b7280;line-height:1.7;margin-bottom:16px" data-i18n="calc-c8-desc">The most complete analysis: income, debts, future expenses and existing assets — get your exact recommended coverage amount.</div>
+        <div style="font-size:12px;font-weight:600;color:#a07840;display:flex;align-items:center;gap:6px" data-i18n="calc-now">Calculate now →</div>
+      </div>
+    </a>
+
+    <div style="background:linear-gradient(135deg,#0a1a2a,#12314d);padding:36px 32px;display:flex;flex-direction:column;justify-content:center">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:400;color:white;margin-bottom:12px;font-style:italic" data-i18n="calc-q">Questions about your results?</div>
+      <div style="font-size:13px;color:rgba(250,247,242,0.6);line-height:1.7;margin-bottom:24px" data-i18n="calc-q-sub">After using any calculator, we can analyze the results together and design your personalized plan.</div>
+      <a href="https://wa.me/19086774196?text=Hi,%20I%20used%20one%20of%20your%20calculators%20and%20have%20questions" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#c9a86a,#a07840);color:#0a1a2a;padding:12px 24px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none" data-i18n="calc-expert">Talk to an expert →</a>
+    </div>
+
+  </div>
+
+
+</section>
+
+<!-- TEAM -->
+<section class="section section-alt" id="equipo">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label center" data-i18n="team-label">The Team</div>
+    <h2 class="section-title center" data-i18n="team-title">Real people,<br>real results</h2>
+  </div>
+
+  <div class="team-card reveal">
+    <div class="team-avatar" style="overflow:hidden;background:none">
+      <img src="./yunersy.jpg" alt="Yunersy JCNay" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+    </div>
+    <div>
+      <div class="team-name">Yunersy — JCNay</div>
+      <div class="team-role" data-i18n="team-role">Life Insurance Agent · NJ &amp; FL</div>
+      <div class="team-bio" data-i18n="team-bio">Licensed agent specialized in IUL strategies and family protection for the Hispanic community in the USA. With direct experience as an entrepreneur and immigrant, she understands the real challenges of Latino families and designs financial solutions that truly work.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- UNETE -->
+<section class="section section-dark" id="unete">
+  <div style="text-align:center; position:relative; z-index:1" class="reveal">
+    <div class="section-label center light" data-i18n="join-label">Career Opportunity</div>
+    <h2 class="section-title light center" data-i18n="join-title">Want a career<br>with purpose and unlimited income?</h2>
+    <p class="section-sub light center" data-i18n="join-sub">Join the JCNay Vida team. We train you from scratch to become a life insurance agent and build your own business helping Hispanic families.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px">
+      <a href="https://wa.me/19086774196?text=Hola,%20me%20interesa%20unirme%20al%20equipo%20JCNay%20Vida%20Team" class="btn-primary" target="_blank"><span data-i18n="join-cta">💬 I Want to Join the Team</span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:800px;margin:48px auto 0">
+      <div style="text-align:center;padding:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,106,0.2)">
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-light)">$0</div>
+        <div style="font-size:12px;color:rgba(250,247,242,0.5);margin-top:4px" data-i18n="join-cost">Cost to start</div>
+      </div>
+      <div style="text-align:center;padding:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,106,0.2)">
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-light)">100%</div>
+        <div style="font-size:12px;color:rgba(250,247,242,0.5);margin-top:4px" data-i18n="join-remote">100% remote from home</div>
+      </div>
+      <div style="text-align:center;padding:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,106,0.2)">
+        <div style="font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-light)">∞</div>
+        <div style="font-size:12px;color:rgba(250,247,242,0.5);margin-top:4px" data-i18n="join-income">Unlimited income</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-dark" id="contacto">
+  <div style="text-align:center;margin-bottom:60px;position:relative;z-index:1" class="reveal">
+    <div class="section-label center light" data-i18n="contact-label">Contact</div>
+    <h2 class="section-title light center" data-i18n="contact-title">Let's talk about<br>your financial future</h2>
+    <p class="section-sub light center" data-i18n="contact-sub">Free consultation, no commitment. We respond within 24 hours.</p>
+  </div>
+
+  <div class="contact-grid reveal">
+    <div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value"><a href="https://wa.me/19086774196" target="_blank">(908) 677-4196</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="/cdn-cgi/l/email-protection#c288a1aca3bbf3f7f582a5afa3abaeeca1adaf"><span class="__cf_email__" data-cfemail="dd97beb3bca4ece8ea9dbab0bcb4b1f3beb2b0">[email&#160;protected]</span></a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label" data-i18n="contact-area">Service Area</div>
+          <div class="contact-value">New Jersey · Florida · Todo USA</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label" data-i18n="contact-avail">Availability</div>
+          <div class="contact-value" data-i18n="contact-hours">Monday to Saturday · 9am – 8pm EST</div>
+        </div>
+      </div>
+      <div style="margin-top:32px">
+        <a href="https://wa.me/19086774196?text=Hola,%20quiero%20una%20consulta%20gratuita%20sobre%20seguros%20de%20vida" class="btn-primary" target="_blank" style="display:inline-block"><span data-i18n="contact-wa">💬 Message on WhatsApp now</span></a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream);margin-bottom:24px;font-weight:400" data-i18n="form-title">Tell us about<br><em style="color:var(--gold-light)">your situation</em></div>
+      <div class="form-group">
+        <label data-i18n="form-name">Your name</label>
+        <input type="text" id="c-nombre" placeholder="Maria Garcia" data-i18n-placeholder="form-placeholder-name">
+      </div>
+      <div class="form-group">
+        <label data-i18n="form-interest">What are you interested in?</label>
+        <select id="c-interes">
+          <option data-i18n="opt-iul">IUL Life Insurance</option>
+          <option data-i18n="opt-ret">Tax-Free Retirement</option>
+          <option data-i18n="opt-fam">Family Protection</option>
+          <option data-i18n="opt-age">Join as an Agent</option>
+          <option data-i18n="opt-edu">Financial Education</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form-msg">Message</label>
+        <textarea id="c-mensaje" rows="3" placeholder="Tell me a little about your situation..." data-i18n-placeholder="form-placeholder-msg"></textarea>
+      </div>
+      <button onclick="sendContactWA()" style="display:block;width:100%;text-align:center;padding:14px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#c9a86a,#a07840);color:var(--navy);border:none;cursor:pointer" data-i18n="form-btn">Send via WhatsApp ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">JCNay <span>Vida</span> Team</div>
+  <div class="footer-links">
+    <a href="#servicios" data-i18n="nav-services">Services</a>
+    <a href="#blog">Blog</a>
+    <a href="#equipo" data-i18n="nav-team">Team</a>
+    <a href="#unete" data-i18n="nav-join">Join</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://wa.me/19086774196" target="_blank">WhatsApp</a>
+  </div>
+  <div>
+    <div class="footer-copy">© 2026 JCNay Vida Team · NJ · FL, USA</div>
+    <div class="footer-by">Desarrollado por <a href="https://ventas.azurewebstudio.com">Azure Gold Studio</a></div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Blog posts
+  function openPost(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePost(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closePostOnOverlay(e, id) {
+    if (e.target === document.getElementById(id)) closePost(id);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.post-overlay.open').forEach(el => {
+        el.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+
+  // Contact WhatsApp
+  function sendContactWA() {
+    const nombre = document.getElementById('c-nombre').value || '';
+    const interes = document.getElementById('c-interes').value || '';
+    const mensaje = document.getElementById('c-mensaje').value || '';
+    const text = encodeURIComponent('Hola! Me llamo ' + nombre + '. Me interesa: ' + interes + '. ' + mensaje);
+    window.open('https://wa.me/19086774196?text=' + text, '_blank');
+  }
+</script>
+<!-- CHATBOT -->
+<style>
+.chat-open { display: flex !important; flex-direction: column !important; }
+</style>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/19086774196?text=Hola%20Yunersy%2C%20tengo%20una%20pregunta%20sobre%20seguros%20de%20vida."
+   class="wa-float-btn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="27" height="27">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.508 5.823L.057 23.428a.75.75 0 00.921.921l5.605-1.451A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.693 9.693 0 01-4.95-1.356l-.355-.211-3.676.952.972-3.559-.231-.366A9.694 9.694 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+  </svg>
+  <span class="wa-float-tip">¡Escríbeme!</span>
+</a>
+<style>
+.wa-float-btn {
+  position:fixed; bottom:24px; left:24px; z-index:9998;
+  background:#25D366; color:#fff;
+  width:56px; height:56px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.45);
+  text-decoration:none; transition:transform 0.2s,box-shadow 0.2s;
+}
+.wa-float-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.6); }
+.wa-float-btn:hover .wa-float-tip { opacity:1; transform:translateX(0); }
+.wa-float-tip {
+  position:absolute; left:68px;
+  background:#0a1a2a; color:#faf7f2;
+  font-size:13px; font-weight:700;
+  padding:7px 14px; border-radius:8px;
+  white-space:nowrap; pointer-events:none;
+  opacity:0; transform:translateX(-8px);
+  transition:opacity 0.2s,transform 0.2s;
+}
+.wa-float-tip::before {
+  content:''; position:absolute; left:-6px; top:50%;
+  transform:translateY(-50%);
+  border:6px solid transparent; border-right-color:#0a1a2a; border-left:0;
+}
+@media(max-width:600px){ .wa-float-btn{ bottom:18px; left:18px; width:50px; height:50px; } }
+</style>
+
+<div id="chat-widget" style="position:fixed;bottom:24px;right:24px;z-index:9998;font-family:'DM Sans',sans-serif">
+  <div id="chat-box" style="display:none;width:360px;max-height:580px;background:#fff;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,0.2);flex-direction:column;overflow:hidden;border:1px solid rgba(201,168,106,0.2)">
+    <div style="background:linear-gradient(135deg,#0a1a2a,#12314d);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#c9a86a,#a07840);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">👩</div>
+        <div>
+          <div style="font-weight:700;color:#fff;font-size:13px">JCNay Vida Team</div>
+          <div style="color:rgba(255,255,255,0.6);font-size:11px;display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:50%;background:#25D366;display:inline-block"></span><span id="bot-status">Insurance Assistant</span></div>
+        </div>
+      </div>
+      <button onclick="toggleChat()" style="background:none;border:none;color:rgba(255,255,255,0.7);font-size:22px;cursor:pointer;line-height:1;padding:4px">×</button>
+    </div>
+    <div id="chat-messages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:200px;max-height:380px;background:#f8f6f0"></div>
+    <div id="quick-replies" style="padding:8px 12px;background:#fff;border-top:1px solid rgba(201,168,106,0.15);display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0"></div>
+    <div style="padding:12px;border-top:1px solid rgba(201,168,106,0.15);display:flex;gap:8px;background:#fff;flex-shrink:0">
+      <input id="chat-input" type="text" placeholder="Write your question..." style="flex:1;border:1.5px solid rgba(201,168,106,0.3);border-radius:10px;padding:10px 14px;font-size:13px;outline:none;font-family:'DM Sans',sans-serif;color:#0a1a2a;background:#faf7f2" onkeypress="if(event.key==='Enter')botSend()">
+      <button onclick="botSend()" style="background:linear-gradient(135deg,#c9a86a,#a07840);color:#fff;border:none;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:17px;flex-shrink:0">➤</button>
+    </div>
+  </div>
+  <button onclick="toggleChat()" style="width:58px;height:58px;background:linear-gradient(135deg,#c9a86a,#a07840);border:none;border-radius:50%;cursor:pointer;font-size:26px;box-shadow:0 6px 24px rgba(201,168,106,0.5);display:flex;align-items:center;justify-content:center;margin-left:auto;transition:transform 0.2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">💬</button>
 </div>
 
 <script>
-const T = {
+(function(){
+
+var lang = 'en';
+var step = 'start';
+var topicCount = 0;
+var leadName = '';
+var pq = {}; // pre-qual data
+
+// ── UI STRINGS
+var UI = {
   en:{
-    "eyebrow":"Final Expense Insurance Calculator",
-    "title":"💸 Final Expense<br><em>What does waiting really cost you?</em>",
-    "sub":"Every year you delay getting a final expense policy, your monthly premium goes up — permanently. See the real cost of waiting at any age.",
-    "inputs-label":"Your Information","lbl-age":"Your Current Age","lbl-coverage":"Coverage Amount",
-    "now-label":"Your rate TODAY","wait-60":"If you wait until 60","wait-70":"If you wait until 70","wait-80":"If you wait until 80",
-    "badge-best":"✔ Best time to act","badge-extra":"+{pct}% more expensive",
-    "mo":"/mo","mo-long":"per month",
-    "ec-label":"⚠️ Total extra cost of waiting until 80","ec-sub-text":"in additional premiums over 20 years",
-    "results-label-text":"Comparison at age {age}",
-    "insight-title":"Why you should act now, not later",
-    "ins-1":"Your premium is <strong>locked in at your current age</strong> — it never increases after you're approved",
-    "ins-2":"Final expense insurance requires <strong>no medical exam</strong> — approval is fast and simple",
-    "ins-3":"A funeral in the USA costs <strong>$8,000–$15,000</strong> — that burden falls on your family without a plan",
-    "ins-4":"Coverage is <strong>permanent</strong> — unlike term life, it never expires as long as you pay the premium",
-    "ins-5":"The younger you are when you apply, the <strong>more coverage you get for less money</strong>",
-    "cta-text":"Your rate today is the lowest it will ever be. Every month you wait, that rate goes up permanently. Let Yunersy find the best final expense policy for your age and budget — in minutes, at no cost.",
-    "cta-btn":"Lock in my rate today — free consultation",
-    "footer":"*Monthly premium estimates based on approximate market averages for non-tobacco females. Actual rates vary by health, gender, insurer, and state. Illustrative only. JCNay Vida Team · NJ #3003419400 · FL #G365745"
+    status:'Insurance Assistant', placeholder:'Write your question...',
+    welcome:"Hi! 👋 I'm the JCNay Vida Team assistant.<br>I can answer your insurance questions, <strong>pre-qualify you in 60 seconds</strong>, or connect you with Yunersy directly.<br><br>What would you like to do?",
+    quickStart:['🛡️ Life Insurance','📈 IUL Policy','💸 Final Expense','🏠 Mortgage Protection','🎓 College Fund','✅ Pre-qualify me','📞 Talk to Yunersy'],
+    leadPrompt:"Great! To connect you with Yunersy for a free personalized consultation, <strong>what's your name?</strong>",
+    leadWa:"Thanks, <strong>{name}</strong>! 😊 <strong>What's your WhatsApp number?</strong> Yunersy will reach out personally.",
+    leadDone:"All set, <strong>{name}</strong>! Yunersy will contact you on WhatsApp shortly. You can also reach her anytime:",
+    btnWa:"💬 Message Yunersy on WhatsApp",
+    fallback:"Great question! For the most accurate answer for your situation, let me connect you with Yunersy directly.",
+    more:"Want to know more about:",
+    moreOptions:['🛡️ Life Insurance','📈 IUL','💸 Final Expense','🏠 Mortgage','✅ Pre-qualify me','📞 Talk to Yunersy'],
+    pq:{
+      start:"Let's find out what you qualify for in about 60 seconds. <strong>How old are you?</strong>",
+      ageOpts:['Under 30','30–39','40–49','50–59','60–69','70+'],
+      health:"Got it! <strong>How would you describe your overall health?</strong>",
+      healthOpts:['⭐⭐⭐⭐ Excellent','⭐⭐⭐ Good','⭐⭐ Fair','⭐ Poor / Health issues'],
+      tobacco:"<strong>Do you currently use tobacco products?</strong>",
+      tobaccoOpts:['🚭 No — never or quit 3+ years ago','🚬 Yes — or quit less than 3 years ago'],
+      budget:"Almost done! <strong>What's your approximate monthly budget for insurance?</strong>",
+      budgetOpts:['Under $50/mo','$50–$100/mo','$100–$200/mo','$200+/mo']
+    }
   },
   es:{
-    "eyebrow":"Calculadora de Seguro de Gastos Finales",
-    "title":"💸 Gastos Finales<br><em>¿Cuánto te cuesta realmente esperar?</em>",
-    "sub":"Cada año que demoras en obtener una póliza de gastos finales, tu prima mensual sube — de forma permanente. Ve el costo real de esperar a cualquier edad.",
-    "inputs-label":"Tu Información","lbl-age":"Tu Edad Actual","lbl-coverage":"Monto de Cobertura",
-    "now-label":"Tu prima HOY","wait-60":"Si esperas a los 60","wait-70":"Si esperas a los 70","wait-80":"Si esperas a los 80",
-    "badge-best":"✔ Mejor momento para actuar","badge-extra":"+{pct}% más caro",
-    "mo":"/mes","mo-long":"al mes",
-    "ec-label":"⚠️ Costo extra total de esperar hasta los 80","ec-sub-text":"en primas adicionales durante 20 años",
-    "results-label-text":"Comparación a los {age} años",
-    "insight-title":"Por qué debes actuar ahora y no después",
-    "ins-1":"Tu prima queda <strong>fija a tu edad actual</strong> — nunca aumenta después de ser aprobado/a",
-    "ins-2":"El seguro de gastos finales <strong>no requiere examen médico</strong> — la aprobación es rápida y simple",
-    "ins-3":"Un funeral en USA cuesta <strong>$8,000–$15,000</strong> — esa carga cae sobre tu familia sin un plan",
-    "ins-4":"La cobertura es <strong>permanente</strong> — a diferencia del término, nunca vence mientras pagues la prima",
-    "ins-5":"Cuanto más joven apliques, <strong>más cobertura obtienes por menos dinero</strong>",
-    "cta-text":"Tu prima hoy es la más baja que será. Cada mes que esperas, esa prima sube permanentemente. Deja que Yunersy encuentre la mejor póliza de gastos finales para tu edad y presupuesto — en minutos, sin costo.",
-    "cta-btn":"Fijar mi prima hoy — consulta gratuita",
-    "footer":"*Estimaciones de prima mensual basadas en promedios aproximados del mercado para mujeres no fumadoras. Las tarifas reales varían por salud, género, aseguradora y estado. Solo ilustrativo. JCNay Vida Team · NJ #3003419400 · FL #G365745"
+    status:'Asistente de Seguros', placeholder:'Escribe tu pregunta...',
+    welcome:"¡Hola! 👋 Soy el asistente de JCNay Vida Team.<br>Puedo responder tus preguntas sobre seguros, <strong>pre-calificarte en 60 segundos</strong> o conectarte directamente con Yunersy.<br><br>¿Qué te gustaría hacer?",
+    quickStart:['🛡️ Seguro de Vida','📈 Póliza IUL','💸 Gastos Finales','🏠 Protección Hipotecaria','🎓 Fondo Universitario','✅ Pre-calificarme','📞 Hablar con Yunersy'],
+    leadPrompt:"¡Perfecto! Para conectarte con Yunersy en una consulta personalizada gratuita, <strong>¿cómo te llamas?</strong>",
+    leadWa:"¡Gracias, <strong>{name}</strong>! 😊 <strong>¿Cuál es tu número de WhatsApp?</strong> Yunersy te contactará personalmente.",
+    leadDone:"¡Todo listo, <strong>{name}</strong>! Yunersy te contactará por WhatsApp pronto. También puedes escribirle directamente:",
+    btnWa:"💬 Escribir a Yunersy por WhatsApp",
+    fallback:"¡Buena pregunta! Para darte la respuesta más precisa según tu situación, déjame conectarte con Yunersy directamente.",
+    more:"¿Quieres saber más sobre:",
+    moreOptions:['🛡️ Seguro de Vida','📈 IUL','💸 Gastos Finales','🏠 Hipoteca','✅ Pre-calificarme','📞 Hablar con Yunersy'],
+    pq:{
+      start:"Vamos a saber qué calificas en unos 60 segundos. <strong>¿Cuántos años tienes?</strong>",
+      ageOpts:['Menos de 30','30–39','40–49','50–59','60–69','70+'],
+      health:"¡Entendido! <strong>¿Cómo describirías tu salud en general?</strong>",
+      healthOpts:['⭐⭐⭐⭐ Excelente','⭐⭐⭐ Buena','⭐⭐ Regular','⭐ Mala / Condiciones de salud'],
+      tobacco:"<strong>¿Usas actualmente productos de tabaco?</strong>",
+      tobaccoOpts:['🚭 No — nunca o dejé hace 3+ años','🚬 Sí — o dejé hace menos de 3 años'],
+      budget:"¡Casi terminamos! <strong>¿Cuál es tu presupuesto mensual aproximado para seguro?</strong>",
+      budgetOpts:['Menos de $50/mes','$50–$100/mes','$100–$200/mes','$200+/mes']
+    }
   }
 };
 
-function setLang(lang){
-  document.documentElement.lang=lang;
-  localStorage.setItem('jcnay-calc-lang',lang);
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(T[lang][k])el.innerHTML=T[lang][k];});
-  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-  calculate();
-}
+// ── KNOWLEDGE BASE (unified patterns — language-agnostic matching)
+var KB = {
+  iul:{
+    en:"IUL stands for <strong>Indexed Universal Life</strong> — permanent life insurance that builds cash value linked to the S&P 500 with a <strong>0% floor</strong>.<br><br>✅ <strong>0% floor</strong> — when the market crashes, you lose nothing<br>✅ <strong>Up to 10–12% growth</strong> in good market years<br>✅ <strong>Tax-free retirement</strong> — access cash value without paying the IRS<br>✅ <strong>Death benefit</strong> — family receives a tax-free payout<br>✅ <strong>No contribution limits</strong> — unlike a 401(k)<br><br>It's the most complete financial tool available — growth, protection, and tax-free retirement in one policy.",
+    es:"IUL significa <strong>Indexed Universal Life</strong> — seguro de vida permanente que acumula valor en efectivo vinculado al S&P 500 con un <strong>piso del 0%</strong>.<br><br>✅ <strong>Piso del 0%</strong> — cuando el mercado cae, no pierdes nada<br>✅ <strong>Hasta 10–12% de crecimiento</strong> en años buenos del mercado<br>✅ <strong>Retiro libre de impuestos</strong> — accedes al valor en efectivo sin pagarle al IRS<br>✅ <strong>Beneficio de muerte</strong> — tu familia recibe un pago libre de impuestos<br>✅ <strong>Sin límite de contribución</strong> — a diferencia del 401(k)<br><br>Es la herramienta financiera más completa disponible — crecimiento, protección y retiro libre de impuestos en una sola póliza.",
+    quick:['📊 IUL vs 401(k)','📊 IUL vs Bank','✅ Pre-qualify me','📞 Talk to Yunersy']
+  },
+  finalExpense:{
+    en:"Final expense insurance is a <strong>whole life policy ($5,000–$30,000)</strong> designed to cover funeral and end-of-life costs.<br><br>The average funeral in the USA costs <strong>$8,000–$15,000</strong>. That bill arrives when your family is already grieving.<br><br>Key benefits:<br>• <strong>No medical exam</strong> required<br>• Premiums <strong>never increase</strong><br>• Coverage <strong>never expires</strong><br>• Approval is fast and simple<br><br>⚠️ Every year you wait, your rate goes up permanently.",
+    es:"El seguro de gastos finales es una <strong>póliza de vida entera ($5,000–$30,000)</strong> diseñada para cubrir funeral y costos de fin de vida.<br><br>Un funeral en USA cuesta en promedio <strong>$8,000–$15,000</strong>. Esa factura llega cuando tu familia ya está de luto.<br><br>Beneficios clave:<br>• <strong>No requiere examen médico</strong><br>• Las primas <strong>nunca aumentan</strong><br>• La cobertura <strong>nunca vence</strong><br>• Aprobación rápida y simple<br><br>⚠️ Cada año que esperas, tu prima sube permanentemente.",
+    quick:['💰 How much does it cost?','✅ Pre-qualify me','📞 Talk to Yunersy']
+  },
+  mortgage:{
+    en:"Mortgage protection ensures your family <strong>never loses the house</strong> if you pass away.<br><br>The bank doesn't pause payments for grief — in 90–120 days without payments, foreclosure begins.<br><br>✅ Policy pays off the mortgage immediately<br>✅ Family stays in their home<br>✅ Children's lives remain stable<br>✅ Surviving spouse gets time to breathe",
+    es:"La protección hipotecaria asegura que tu familia <strong>nunca pierda la casa</strong> si falleces.<br><br>El banco no pausa los pagos por duelo — en 90–120 días sin pagos, inicia la ejecución hipotecaria.<br><br>✅ La póliza paga la hipoteca de inmediato<br>✅ La familia se queda en su hogar<br>✅ La vida de los hijos se mantiene estable<br>✅ El cónyuge sobreviviente tiene tiempo para respirar",
+    quick:['✅ Pre-qualify me','💸 Final Expense','📞 Talk to Yunersy']
+  },
+  college:{
+    en:"An IUL is one of the best college savings tools — and most families don't know it.<br><br>💰 <strong>Grows more</strong> than a savings account (S&P 500 linked, 0% floor)<br>📋 <strong>FAFSA advantage</strong> — NOT counted in financial aid (bank savings reduce aid by up to 20%)<br>🎓 <strong>Flexible</strong> — if your child gets a scholarship, the money is still yours<br>🛡️ <strong>Protected</strong> — your death benefit funds their education if you pass",
+    es:"Un IUL es una de las mejores herramientas de ahorro universitario — y la mayoría de las familias no lo sabe.<br><br>💰 <strong>Crece más</strong> que una cuenta de ahorros (vinculado al S&P 500, piso del 0%)<br>📋 <strong>Ventaja FAFSA</strong> — NO se cuenta en la ayuda financiera (los ahorros bancarios reducen la ayuda hasta un 20%)<br>🎓 <strong>Flexible</strong> — si tu hijo obtiene beca, el dinero sigue siendo tuyo<br>🛡️ <strong>Protegido</strong> — el beneficio de muerte financia su educación si falleces",
+    quick:['📈 Learn about IUL','✅ Pre-qualify me','📞 Talk to Yunersy']
+  },
+  lifeInsurance:{
+    en:"Life insurance is a contract where you pay a monthly premium, and when you pass away, your beneficiaries receive a <strong>tax-free lump sum</strong>.<br><br>Two main types:<br>• <strong>Term life</strong> — covers a set period (10–30 yrs), lower cost, no cash value<br>• <strong>Permanent (IUL, Whole Life)</strong> — covers you for life AND builds tax-free cash value<br><br>Most families are severely underinsured. Experts recommend 10–15× your annual income.",
+    es:"El seguro de vida es un contrato donde pagas una prima mensual y al fallecer, tus beneficiarios reciben una <strong>suma libre de impuestos</strong>.<br><br>Dos tipos principales:<br>• <strong>Seguro temporal (Term)</strong> — cubre un período fijo (10–30 años), más económico, sin valor en efectivo<br>• <strong>Permanente (IUL, Vida Entera)</strong> — te cubre de por vida Y acumula valor en efectivo libre de impuestos<br><br>La mayoría de las familias están gravemente sub-aseguradas. Los expertos recomiendan 10–15× tu ingreso anual.",
+    quick:['📈 What is IUL?','💸 Final Expense','✅ Pre-qualify me','📞 Talk to Yunersy']
+  },
+  career:{
+    en:"A career in life insurance offers:<br><br>• <strong>No degree required</strong> — just a state license<br>• <strong>$3,000–$6,000/month</strong> as a new agent<br>• <strong>$10,000+/month</strong> with a team<br>• <strong>100% remote</strong> — work from home<br>• <strong>No income ceiling</strong><br><br>Yunersy's team trains you from scratch — including helping you get licensed.",
+    es:"Una carrera en seguros de vida ofrece:<br><br>• <strong>No se requiere título</strong> — solo licencia estatal<br>• <strong>$3,000–$6,000/mes</strong> como agente nuevo<br>• <strong>$10,000+/mes</strong> con un equipo<br>• <strong>100% remoto</strong> — trabaja desde casa<br>• <strong>Sin techo de ingresos</strong><br><br>El equipo de Yunersy te capacita desde cero — incluyendo ayudarte a obtener tu licencia.",
+    quick:['📞 Talk to Yunersy about joining','✅ Pre-qualify me']
+  },
+  cost:{
+    en:"Life insurance is more affordable than most think — people overestimate cost by 3–5×.<br><br><strong>Term Life ($500k):</strong> Age 30 ~$25/mo · Age 40 ~$60/mo · Age 50 ~$200/mo<br><strong>IUL ($300k + growth):</strong> Age 30 ~$200/mo · Age 40 ~$400/mo<br><strong>Final Expense ($20k):</strong> Age 50 ~$50/mo · Age 65 ~$90/mo · Age 75 ~$140/mo<br><br>Exact rates depend on age, health, and goals.",
+    es:"El seguro de vida es más accesible de lo que la mayoría piensa — las personas sobreestiman el costo en 3–5×.<br><br><strong>Seguro Temporal ($500k):</strong> Edad 30 ~$25/mes · Edad 40 ~$60/mes · Edad 50 ~$200/mes<br><strong>IUL ($300k + crecimiento):</strong> Edad 30 ~$200/mes · Edad 40 ~$400/mes<br><strong>Gastos Finales ($20k):</strong> Edad 50 ~$50/mes · Edad 65 ~$90/mes · Edad 75 ~$140/mes<br><br>Las tarifas exactas dependen de edad, salud y metas.",
+    quick:['✅ Pre-qualify me','📞 Get a free quote']
+  }
+};
 
-function rate(a){
-  if(a<=44) return 1.80;
-  if(a<=49) return 2.20;
-  if(a<=54) return 2.80;
-  if(a<=59) return 3.60;
-  if(a<=64) return 4.80;
-  if(a<=69) return 6.50;
-  if(a<=74) return 9.20;
-  return 13.50;
-}
+// ── PRE-QUAL RESULTS
+function pqResult(){
+  var age = pq.age||'40–49', health = pq.health||'Good', tobacco = pq.tobacco||'No', budget = pq.budget||'$100–$200/mo';
+  var isES = lang === 'es';
+  var senior = age==='60–69'||age==='70+';
+  var young  = age==='Under 30'||age==='30–39';
+  var poorH  = health.indexOf('Poor')!==-1||health.indexOf('Mala')!==-1;
+  var fairH  = health.indexOf('Fair')!==-1||health.indexOf('Regular')!==-1;
+  var smoker = tobacco.indexOf('Yes')!==-1||tobacco.indexOf('Sí')!==-1;
+  var lowBudget = budget.indexOf('50')!==-1||budget.indexOf('Under')!==-1||budget.indexOf('Menos')!==-1;
 
-function fmt(n){return '$'+parseFloat(n).toFixed(2);}
-function fmtInt(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  var products = [], notes = [], urgency = '';
 
-function calculate(){
-  const age  = parseInt(document.getElementById('fe-age').value);
-  const cov  = parseInt(document.getElementById('fe-coverage').value);
-  const units= cov/1000;
-  const lang = document.documentElement.lang||'en';
-  const L    = T[lang];
-
-  document.getElementById('age-val').textContent = age;
-  document.getElementById('results-label').textContent = L['results-label-text'].replace('{age}',age);
-
-  const nowR  = rate(age)*units;
-  const r60   = rate(60)*units;
-  const r70   = rate(70)*units;
-  const r80   = rate(80)*units;
-  const nowTotal20 = nowR*12*20;
-
-  function row(label, monthly, isNow, compareR){
-    const pct = compareR ? Math.round((monthly-compareR)/compareR*100) : 0;
-    const badgeText = isNow ? L['badge-best'] : L['badge-extra'].replace('{pct}','+'+pct);
-    const barW = isNow ? 25 : Math.min(100, 25+pct);
-    const el = document.createElement('div');
-    el.className = 'result-row ' + (isNow ? 'result-row-now' : 'result-row-wait');
-    el.innerHTML = `
-      <div class="rr-top">
-        <span class="rr-label">${label}</span>
-        <span class="rr-badge ${isNow?'badge-now':'badge-wait'}">${badgeText}</span>
-      </div>
-      <div class="rr-amount">
-        <span class="amount">${fmt(monthly)}</span>
-        <span class="mo">${L['mo']}</span>
-      </div>
-      <div class="rr-bar-track">
-        <div class="rr-bar-fill ${isNow?'bar-now':'bar-wait'}" style="width:${barW}%"></div>
-      </div>`;
-    return el;
+  if(senior && (poorH||fairH)){
+    products = isES ? ['💸 Seguro de Gastos Finales','🛡️ Seguro de Vida Simplificado (sin examen)'] : ['💸 Final Expense Insurance','🛡️ Simplified Issue Life (no exam)'];
+    notes = isES ? ['Aprobación rápida sin examen médico','Prima fija que nunca aumenta','Cobertura inmediata para tu familia'] : ['Fast approval with no medical exam','Fixed premium that never increases','Immediate coverage for your family'];
+    urgency = isES ? '⚡ A tu edad, cada mes que esperas eleva tu prima permanentemente.' : '⚡ At your age, every month you wait raises your premium permanently.';
+  } else if(senior){
+    products = isES ? ['💸 Gastos Finales','📈 IUL (si califica)','🛡️ Vida Entera'] : ['💸 Final Expense','📈 IUL (if you qualify)','🛡️ Whole Life'];
+    notes = isES ? ['Excelente candidato para cobertura inmediata','El IUL puede aún generar valor','Sin límite de edad para gastos finales'] : ['Great candidate for immediate coverage','IUL can still build cash value','No age limit for final expense'];
+    urgency = isES ? '⚡ Las mejores tarifas para tu edad están disponibles ahora.' : '⚡ The best rates for your age are available now.';
+  } else if(poorH){
+    products = isES ? ['💸 Gastos Finales (emisión garantizada)','🛡️ Vida Simplificada'] : ['💸 Final Expense (guaranteed issue)','🛡️ Simplified Issue Life'];
+    notes = isES ? ['Opciones disponibles sin examen médico','Aprobación casi garantizada','Cobertura aunque tengas condiciones preexistentes'] : ['Options available without medical exam','Near-guaranteed approval','Coverage even with pre-existing conditions'];
+    urgency = isES ? '⚡ Hay opciones diseñadas específicamente para tu situación.' : '⚡ There are options designed specifically for your situation.';
+  } else if(young && !smoker && !lowBudget){
+    products = isES ? ['📈 IUL — Seguro + Retiro Libre de Impuestos','🎓 Fondo Universitario en IUL','🏠 Protección Hipotecaria'] : ['📈 IUL — Insurance + Tax-Free Retirement','🎓 College Fund via IUL','🏠 Mortgage Protection'];
+    notes = isES ? ['Primas bajas fijas a tu edad joven','30+ años de crecimiento acumulado libre de impuestos','La herramienta financiera más poderosa para tu etapa de vida'] : ['Low premiums locked at your young age','30+ years of tax-free compounding growth','The most powerful financial tool for your life stage'];
+    urgency = isES ? '🌟 Estás en la edad perfecta — los beneficios a largo plazo son extraordinarios.' : '🌟 You're at the perfect age — long-term benefits are extraordinary.';
+  } else {
+    products = isES ? ['📈 IUL — Protección + Crecimiento','💸 Seguro de Gastos Finales','🛡️ Seguro de Vida Temporal'] : ['📈 IUL — Protection + Growth','💸 Final Expense Insurance','🛡️ Term Life Insurance'];
+    notes = isES ? ['Múltiples opciones disponibles para tu perfil','Calificación estándar para la mayoría de productos','Yunersy diseñará el plan exacto para ti'] : ['Multiple options available for your profile','Standard qualification for most products','Yunersy will design the exact plan for you'];
+    urgency = isES ? '✅ Buen candidato — múltiples opciones disponibles.' : '✅ Good candidate — multiple options available.';
   }
 
-  const grid = document.getElementById('results-grid');
-  grid.innerHTML = '';
-  grid.appendChild(row(L['now-label'], nowR, true, null));
-  if(age < 60) grid.appendChild(row(L['wait-60'], r60, false, nowR));
-  if(age < 70) grid.appendChild(row(L['wait-70'], r70, false, nowR));
-  grid.appendChild(row(L['wait-80'], r80, false, nowR));
+  var smokerNote = smoker ? (isES ? '<br>🚬 Nota: el uso de tabaco aumenta las primas un 20–30%. Aún hay excelentes opciones disponibles.' : '<br>🚬 Note: tobacco use increases premiums by 20–30%. Excellent options still available.') : '';
 
-  // Extra cost of waiting to 80 vs now (20yr total)
-  const total80 = r80*12*20;
-  const extra   = total80 - nowTotal20;
-  document.getElementById('ec-amount').textContent = fmtInt(Math.max(0,extra));
-  document.getElementById('ec-sub').textContent = L['ec-sub-text'];
-  document.getElementById('ec-label').innerHTML = L['ec-label'];
+  var html = (isES ? '<strong>Tu resultado de pre-calificación:</strong>' : '<strong>Your pre-qualification result:</strong>') + '<br><br>';
+  html += urgency + smokerNote + '<br><br>';
+  html += (isES ? '<strong>Productos recomendados para ti:</strong>' : '<strong>Recommended products for you:</strong>') + '<br>';
+  products.forEach(function(p){ html += '• ' + p + '<br>'; });
+  html += '<br>' + (isES ? '<strong>Por qué calificas:</strong>' : '<strong>Why you qualify:</strong>') + '<br>';
+  notes.forEach(function(n){ html += '✓ ' + n + '<br>'; });
+
+  return html;
 }
 
-const _lang=localStorage.getItem('jcnay-calc-lang')||'en';
-document.addEventListener('DOMContentLoaded',()=>{setLang(_lang);calculate();});
+// ── HELPERS
+function getLang(){
+  return document.documentElement.lang === 'es' ? 'es' : 'en';
+}
+
+function addMsg(html, who){
+  var msgs = document.getElementById('chat-messages');
+  var div = document.createElement('div');
+  div.innerHTML = html;
+  div.style.cssText = who==='bot'
+    ? 'background:#fff;padding:12px 14px;border-radius:14px 14px 14px 4px;font-size:13px;color:#1f2937;max-width:90%;line-height:1.7;box-shadow:0 1px 4px rgba(0,0,0,0.07);border:1px solid rgba(201,168,106,0.12)'
+    : 'background:linear-gradient(135deg,#0a1a2a,#12314d);padding:12px 14px;border-radius:14px 14px 4px 14px;font-size:13px;color:#fff;max-width:80%;align-self:flex-end;margin-left:auto;line-height:1.65';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+function addTyping(){
+  var msgs = document.getElementById('chat-messages');
+  var div = document.createElement('div');
+  div.id='bot-typing';
+  div.innerHTML='<span style="display:inline-flex;gap:4px;padding:4px 2px"><span style="width:7px;height:7px;border-radius:50%;background:#c9a86a;animation:botDot 1.2s ease-in-out infinite"></span><span style="width:7px;height:7px;border-radius:50%;background:#c9a86a;animation:botDot 1.2s ease-in-out 0.2s infinite"></span><span style="width:7px;height:7px;border-radius:50%;background:#c9a86a;animation:botDot 1.2s ease-in-out 0.4s infinite"></span></span>';
+  div.style.cssText='background:#fff;padding:10px 14px;border-radius:14px 14px 14px 4px;font-size:13px;max-width:60px;box-shadow:0 1px 4px rgba(0,0,0,0.07)';
+  msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight;
+}
+
+function removeTyping(){ var t=document.getElementById('bot-typing'); if(t)t.remove(); }
+
+function setQR(items){
+  var qr=document.getElementById('quick-replies');
+  qr.innerHTML='';
+  if(!items||!items.length){qr.style.display='none';return;}
+  qr.style.display='flex';
+  items.forEach(function(item){
+    var btn=document.createElement('button');
+    btn.textContent=item;
+    btn.style.cssText='padding:6px 12px;border:1.5px solid rgba(160,120,64,0.4);border-radius:50px;background:#fff;color:#a07840;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:all 0.15s';
+    btn.onmouseover=function(){this.style.background='#a07840';this.style.color='#fff';};
+    btn.onmouseout=function(){this.style.background='#fff';this.style.color='#a07840';};
+    btn.onclick=function(){processInput(item);};
+    qr.appendChild(btn);
+  });
+}
+
+function botReply(html, quick, delay){
+  addTyping();
+  setTimeout(function(){
+    removeTyping();
+    addMsg(html,'bot');
+    // Translate quick reply labels based on current lang
+    var translated = (quick||[]).map(function(q){
+      if(lang==='es'){
+        return q.replace('Talk to Yunersy','Hablar con Yunersy')
+                .replace('Pre-qualify me','Pre-calificarme')
+                .replace('Get a free quote','Obtener cotización gratis')
+                .replace('Learn about IUL','Aprender sobre IUL')
+                .replace('Learn more about IUL','Más sobre IUL')
+                .replace('Open Calculator','Abrir Calculadora')
+                .replace('Final Expense','Gastos Finales')
+                .replace('Mortgage Protection','Protección Hipotecaria')
+                .replace('Do I need experience?','¿Necesito experiencia?')
+                .replace('How much does it cost?','¿Cuánto cuesta?')
+                .replace('IUL vs 401\(k\)','IUL vs 401(k)')
+                .replace('IUL vs Bank','IUL vs Banco');
+      }
+      return q.replace('Hablar con Yunersy','Talk to Yunersy')
+              .replace('Pre-calificarme','Pre-qualify me')
+              .replace('Obtener cotización gratis','Get a free quote')
+              .replace('Aprender sobre IUL','Learn about IUL')
+              .replace('Más sobre IUL','Learn more about IUL')
+              .replace('Abrir Calculadora','Open Calculator')
+              .replace('Gastos Finales','Final Expense')
+              .replace('Protección Hipotecaria','Mortgage Protection');
+    });
+    setQR(translated);
+    if(topicCount>=2 && step==='topic'){
+      setTimeout(function(){ offerLead(); }, 1400);
+    }
+  }, delay||900);
+}
+
+function offerLead(){
+  step='lead-name';
+  setQR([]);
+  addTyping();
+  setTimeout(function(){
+    removeTyping();
+    addMsg(UI[lang].leadPrompt,'bot');
+  },600);
+}
+
+// ── TOPIC MATCHING (language-agnostic patterns)
+function matchTopic(lower){
+  if(/iul|indexed universal|indexado|póliza iul|poliza iul/.test(lower)) return 'iul';
+  if(/final expense|gastos final|funeral|burial|entierro|muerte|sepeli/.test(lower)) return 'finalExpense';
+  if(/mortgage|hipoteca|casa|hogar|propiedad|vivienda/.test(lower)) return 'mortgage';
+  if(/college|universid|colegio|educaci|fondo|529|fafsa|estudios/.test(lower)) return 'college';
+  if(/career|carrera|agente|licencia|trabajo|ganar|unirme|join|income|earn/.test(lower)) return 'career';
+  if(/cost|precio|cuánto|cuanto|prima|mensual|how much|afford|presupuesto/.test(lower)) return 'cost';
+  if(/life insurance|seguro de vida|seguro|proteger|cobertura|beneficio|protect/.test(lower)) return 'lifeInsurance';
+  if(/retir|jubil|401|tax.free|libre de impuesto|pension/.test(lower)) return 'iul';
+  return null;
+}
+
+// ── MAIN PROCESSOR
+function processInput(text){
+  lang = getLang();
+  document.getElementById('bot-status').textContent = UI[lang].status;
+  document.getElementById('chat-input').placeholder = UI[lang].placeholder;
+
+  setQR([]);
+  addMsg(text,'user');
+  var lower = text.toLowerCase();
+
+  // ── PRE-QUAL FLOW
+  if(step==='pq-age'){
+    pq.age = text.replace(/[^0-9\-+a-záéíóú\s]/gi,'').trim()||text;
+    step='pq-health';
+    botReply(UI[lang].pq.health, UI[lang].pq.healthOpts, 700);
+    return;
+  }
+  if(step==='pq-health'){
+    pq.health = text;
+    step='pq-tobacco';
+    botReply(UI[lang].pq.tobacco, UI[lang].pq.tobaccoOpts, 700);
+    return;
+  }
+  if(step==='pq-tobacco'){
+    pq.tobacco = text;
+    step='pq-budget';
+    botReply(UI[lang].pq.budget, UI[lang].pq.budgetOpts, 700);
+    return;
+  }
+  if(step==='pq-budget'){
+    pq.budget = text;
+    step='pq-result';
+    var result = pqResult();
+    botReply(result, [], 1000);
+    setTimeout(function(){
+      offerLead();
+    }, 3000);
+    return;
+  }
+
+  // ── LEAD FLOW
+  if(step==='lead-name'){
+    leadName=text; step='lead-wa';
+    botReply(UI[lang].leadWa.replace('{name}',leadName), [], 700);
+    return;
+  }
+  if(step==='lead-wa'){
+    step='done';
+    var waMsg = lang==='es'
+      ? 'Hola Yunersy, me llamo '+leadName+' y mi WhatsApp es '+text+'. Me contacté a través del chat de tu página y quiero una consulta gratuita.'
+      : 'Hi Yunersy, my name is '+leadName+' and my WhatsApp is '+text+'. I reached out through your website chat and would love a free consultation.';
+    if(pq.age) waMsg += (lang==='es' ? ' Mi pre-calificación: Edad '+pq.age+', Salud: '+pq.health+', Tabaco: '+pq.tobacco+', Presupuesto: '+pq.budget+'.' : ' My pre-qual: Age '+pq.age+', Health: '+pq.health+', Tobacco: '+pq.tobacco+', Budget: '+pq.budget+'.');
+    var waLink = 'https://wa.me/19086774196?text='+encodeURIComponent(waMsg);
+    addTyping();
+    setTimeout(function(){
+      removeTyping();
+      addMsg(UI[lang].leadDone.replace('{name}',leadName)+'<br><br><a href="'+waLink+'" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#25D366;color:#fff;border-radius:50px;text-decoration:none;font-weight:700;font-size:13px;margin-top:8px">'+UI[lang].btnWa+'</a>','bot');
+      setQR([]);
+    },900);
+    return;
+  }
+  if(step==='done'){
+    botReply(UI[lang].fallback,['📞 '+(lang==='es'?'Hablar con Yunersy':'Talk to Yunersy')]);
+    return;
+  }
+
+  // ── SHORTCUTS
+  if(/yunersy|consulta|consult|hablar|talk to|contact|📞/.test(lower)){
+    step='lead-name'; setQR([]);
+    botReply(UI[lang].leadPrompt,[]);
+    return;
+  }
+
+  // ── PRE-QUAL START
+  if(/pre.qualif|pre.calif|calific|qualify|eligib|✅/.test(lower)){
+    step='pq-age';
+    botReply(UI[lang].pq.start, UI[lang].pq.ageOpts);
+    return;
+  }
+
+  // ── TOPIC MATCH
+  step='topic';
+  var topic = matchTopic(lower);
+  if(topic && KB[topic]){
+    topicCount++;
+    botReply(KB[topic][lang]||KB[topic]['en'], KB[topic].quick);
+    return;
+  }
+
+  // ── FALLBACK
+  botReply(UI[lang].fallback+'<br><br>'+UI[lang].more, UI[lang].moreOptions);
+}
+
+// ── TOGGLE
+window.toggleChat = function(){
+  var box=document.getElementById('chat-box');
+  var isOpen = box.style.display==='flex';
+  if(!isOpen){
+    lang = getLang();
+    box.style.display='flex'; box.style.flexDirection='column';
+    document.getElementById('bot-status').textContent=UI[lang].status;
+    document.getElementById('chat-input').placeholder=UI[lang].placeholder;
+    if(document.getElementById('chat-messages').children.length===0){
+      setTimeout(function(){
+        addMsg(UI[lang].welcome,'bot');
+        setTimeout(function(){ setQR(UI[lang].quickStart); },400);
+      },300);
+    }
+    setTimeout(function(){ document.getElementById('chat-input').focus(); },400);
+  } else {
+    box.style.display='none';
+  }
+};
+
+window.botSend=function(){
+  var inp=document.getElementById('chat-input');
+  var msg=inp.value.trim(); if(!msg)return;
+  inp.value=''; processInput(msg);
+};
+
+var s=document.createElement('style');
+s.textContent='@keyframes botDot{0%,80%,100%{transform:scale(0.7);opacity:0.5}40%{transform:scale(1);opacity:1}}';
+document.head.appendChild(s);
+
+})();
 </script>
+<!-- LANGUAGE TOGGLE JS -->
+<script>
+const T = {
+  en: {
+    "nav-services":"Services","nav-calc":"Calculators","nav-team":"Team",
+    "nav-contact":"Contact","nav-join":"Join","nav-cta":"Free Consultation",
+    "hero-eyebrow":"Licensed Agent · New Jersey &amp; Florida",
+    "hero-title":"Protect your family today<br>and build a future of<br><em>financial peace of mind.</em>",
+    "hero-sub":"Personalized guidance in English and Spanish for Hispanic families in the United States. No fine print, no pressure — just clarity and a plan that truly works.",
+    "hero-cta":"Schedule your free consultation",
+    "stat-licensed":"Licensed","stat-spanish":"Bilingual","stat-consult":"Initial consultation",
+    "badge-title":"Licensed Agent · NJ &amp; FL",
+    "about-label":"My Story",
+    "about-title":"I am Yunersy.<br><em style='font-style:italic;color:var(--gold-dark)'>I came to this country<br>with a suitcase full of dreams.</em>",
+    "about-p1":"As a Hispanic immigrant, I know firsthand what it means to work hard, dream big, and at the same time feel that silent fear: <strong>What happens if something happens to me? Who protects the ones I love most?</strong>",
+    "about-p2":"That question changed my life. Today my mission is to help Hispanic families in the United States make financial decisions with clarity — to protect what they love most, build a legacy, and live with real peace of mind.",
+    "about-p3":"I don't sell you a product. I guide you to understand your options, in your language, without pressure and with full transparency. Because I believe <strong>trust is earned, not demanded.</strong>",
+    "val-1":"🤝 Honesty","val-2":"❤️ Service","val-3":"🌱 Purpose","val-4":"🎯 Clarity",
+    "logro-nj":"Licensed<br><small>life insurance</small>",
+    "logro-fl":"Licensed<br><small>life insurance</small>",
+    "logro-bi":"Bilingual<br><small>English &amp; Spanish</small>",
+    "about-cta":"Schedule your free consultation →",
+    "prob-label":"Does this sound familiar?",
+    "prob-title":"The questions that keep<br><em style='font-style:italic;color:var(--gold-light)'>families awake at night</em>",
+    "prob-sub":"You are not alone. For every one of these concerns there is a clear solution — and I will explain it to you in your language.",
+    "prob-h1":"What happens to my family if I'm gone?","prob-p1":"If something happens to you tomorrow, could your family keep their home and move forward? A plan changes everything.","prob-t1":"✔ Protect your family",
+    "prob-h2":"Who would pay the final expenses?","prob-p2":"A funeral in the USA can cost between $8,000 and $15,000. That burden should not fall on those who are already grieving.","prob-t2":"✔ Final expenses covered",
+    "prob-h3":"Is my money working for me or going to the IRS?","prob-p3":"There are legal strategies to grow your money linked to the market and withdraw it in the future <strong>tax-free.</strong>","prob-t3":"✔ Living benefits · Growth without risk",
+    "prob-h4":"How do I build wealth without earning millions?","prob-p4":"You don't need to be rich to plan. You need to plan to build generational wealth for your children.","prob-t4":"✔ Financial planning tailored to you",
+    "prob-h5":"Will I be able to retire without depending on Social Security?","prob-p5":"Social Security only covers 40% of your prior income. Families who plan ahead retire with true freedom.","prob-t5":"✔ Savings for the future",
+    "prob-h6":"Do I understand my options or just hear jargon?","prob-p6":"IUL, term life, whole life… If no one explained what each one means, making an informed decision is impossible. That is exactly what I do with you.","prob-t6":"✔ Financial education in your language",
+    "prob-cta":"Schedule your free consultation — no cost",
+    "test-label":"What my clients say",
+    "test-title":"Real families.<br><em style='font-style:italic;color:var(--gold-dark)'>Real results.</em>",
+    "test-sub":"Trust is not asked for — it is built. These are the words of people who took the first step.",
+    "test-nota":"✔ Real client testimonials · Results may vary based on individual circumstances.",
+    "lic-label":"Official Authorization","lic-title":"States where I am licensed",
+    "lic-sub":"Certified agent authorized to practice in the following states — your protection is in professional hands.",
+    "lic-badge":"● Active License","lic-type-producer":"Life Insurance Producer","lic-type-agent":"Life Insurance Agent",
+    "lic-num-label":"License #","lic-num-label2":"License #",
+    "blog-label":"Resources &amp; Education","blog-title":"Learn, decide, and<br>protect what you love most",
+    "blog-sub":"Articles and guides to help you make the best financial decisions for your family.",
+    "qual-eyebrow":"Free Qualification — 2 Minutes","qual-title":"Find out if you qualify<br><em style='font-style:italic;color:var(--gold)'>and what coverage fits your family</em>","qual-sub":"Complete our qualification form and Yunersy will review your information and contact you within 24 hours — at no cost, no commitment.","qual-check1":"No medical exam initially","qual-check2":"Options from $30/mo","qual-check3":"Personalized plan in 24 hrs","qual-check4":"IUL, Term, or Final Expense","qual-check5":"100% free — no obligation","qual-check6":"In English or Spanish","qual-btn":"Find out if I qualify now","qual-note":"Takes about 2 minutes · Your information is private and only shared with Yunersy","calc-label":"Free Tools","calc-title":"Financial calculators<br>to make better decisions",
+    "calc-sub":"Interactive tools so you understand exactly how much you need and how much your money can grow.",
+    "calc-c1-title":"Financial Shield","calc-c1-desc":"Calculate how much life insurance coverage your family needs based on your income, debts, and dependents.","calc-c2-title":"College Fund","calc-c2-desc":"Discover how much you need to save today to cover your children's college without going into debt.","calc-c3-title":"D.I.M.E. Method","calc-c3-desc":"The professional method to calculate the exact coverage your family needs — Debt, Income, Mortgage, and Education.","calc-c4-title":"IUL Projection","calc-c4-desc":"Simulate how your money would grow in an IUL — with the 0% floor and S&P 500 upside potential.","calc-c5-title":"IUL vs. Bank","calc-c5-desc":"How much more would you have earned in an IUL vs. a bank account over the last 10 years? The numbers will surprise you.","calc-now":"Calculate now →","calc-c-fe-title":"Final Expense","calc-c-fe-desc":"See exactly how much more your monthly premium costs if you wait — every year you delay, the rate goes up permanently.","calc-c7-title":"Mortgage Protection","calc-c7-desc":"If something happens to you, would your family keep the house? Calculate exactly how much coverage your mortgage needs.","calc-c8-title":"How Much Do I Need?","calc-c8-desc":"The most complete analysis: income, debts, future expenses and assets — get your exact recommended coverage amount.","calc-c6-title":"IUL vs. Bank — Min to Max","calc-c6-desc":"See your money grow from the worst to the best IUL scenario vs. a savings account. Even minimum growth beats the bank.","lic-type-label":"Type","lic-type-label2":"Type","test-p1":"Yunersy explained everything with patience and clarity I had never encountered. I finally understood how life insurance could also grow my money. My family is protected and I sleep soundly.","test-p2":"As a single mom I was afraid I couldn't protect my kids if something happened to me. Yunersy guided me without pressure and we found a plan that fits my budget. She's more than an advisor — she truly cares.","test-p3":"I thought life insurance was only for older or wealthy people. Yunersy completely changed my perspective and today I have a policy that also works as an investment. I wish I had started sooner.","test-loc1":"New Jersey","calc-compare":"View comparison →","calc-q":"Questions about your results?","calc-q-sub":"After using any calculator, we can analyze the results together and design your personalized plan.","calc-expert":"Talk to an expert →",
+    "fe-label":"Final Expense Calculator","fe-title":"What does waiting really cost you?",
+    "fe-sub":"Enter your current age and see how much more you pay by waiting to get a Final Expense policy.",
+    "fe-age-label":"Your current age","fe-coverage-label":"Coverage amount",
+    "fe-cta-text":"The best time to get covered was yesterday. The second best time is today.",
+    "fe-cta-btn":"Get covered today →",
+    "team-label":"The Team","team-title":"Real people,<br>real results",
+    "team-role":"Life Insurance Agent · NJ &amp; FL",
+    "team-bio":"Licensed agent specialized in IUL strategies and family protection for the Hispanic community in the USA. With direct experience as an entrepreneur and immigrant, she understands the real challenges of Latino families and designs financial solutions that truly work.",
+    "join-label":"Career Opportunity","join-title":"Want a career<br>with purpose and unlimited income?",
+    "join-sub":"Join the JCNay Vida team. We train you from scratch to become a life insurance agent and build your own business helping Hispanic families.",
+    "join-cta":"💬 I Want to Join the Team","join-cost":"Cost to start","join-remote":"100% remote from home","join-income":"Unlimited income",
+    "contact-label":"Contact","contact-title":"Let's talk about<br>your financial future",
+    "contact-sub":"Free consultation, no commitment. We respond within 24 hours.",
+    "contact-area":"Service Area","contact-avail":"Availability","contact-hours":"Monday to Saturday · 9am – 8pm EST",
+    "contact-wa":"💬 Message on WhatsApp now",
+    "form-title":"Tell us about<br><em style='color:var(--gold-light)'>your situation</em>",
+    "form-name":"Your name","form-placeholder-name":"Maria Garcia",
+    "form-interest":"What are you interested in?",
+    "opt-iul":"IUL Life Insurance","opt-ret":"Tax-Free Retirement","opt-fam":"Family Protection","opt-age":"Join as an Agent","opt-edu":"Financial Education",
+    "form-msg":"Message","form-placeholder-msg":"Tell me a little about your situation...","form-btn":"Send via WhatsApp ✦"
+  },
+  es: {
+    "nav-services":"Servicios","nav-calc":"Calculadoras","nav-team":"Equipo",
+    "nav-contact":"Contacto","nav-join":"Únete","nav-cta":"Consulta Gratis",
+    "hero-eyebrow":"Agente Licenciada · New Jersey &amp; Florida",
+    "hero-title":"Protege hoy a tu familia<br>y construye un futuro<br><em>financiero con tranquilidad.</em>",
+    "hero-sub":"Asesoría personalizada en español para familias hispanas en Estados Unidos. Sin letra pequeña, sin presiones — solo claridad y un plan que realmente funciona.",
+    "hero-cta":"Agenda tu asesoría gratuita",
+    "stat-licensed":"Licenciada","stat-spanish":"En español","stat-consult":"Consulta inicial",
+    "badge-title":"Agente Licenciada · NJ &amp; FL",
+    "about-label":"Mi historia",
+    "about-title":"Soy Yunersy.<br><em style='font-style:italic;color:var(--gold-dark)'>Llegué a este país<br>con una maleta llena de sueños.</em>",
+    "about-p1":"Como inmigrante hispana, conozco de cerca lo que significa trabajar duro, soñar en grande y al mismo tiempo sentir ese miedo silencioso: <strong>¿qué pasa si algo me ocurre? ¿Quién protege a los que más amo?</strong>",
+    "about-p2":"Esa pregunta cambió mi vida. Hoy mi misión es ayudar a las familias hispanas en Estados Unidos a tomar decisiones financieras con claridad — para proteger lo que más aman, construir un legado y vivir con tranquilidad real.",
+    "about-p3":"No te vendo un producto. Te acompaño a entender tus opciones, en tu idioma, sin presiones y con total transparencia. Porque creo que <strong>la confianza se gana, no se pide.</strong>",
+    "val-1":"🤝 Honestidad","val-2":"❤️ Servicio","val-3":"🌱 Propósito","val-4":"🎯 Claridad",
+    "logro-nj":"Licenciada<br><small>vida en vigor</small>",
+    "logro-fl":"Licenciada<br><small>vida en vigor</small>",
+    "logro-bi":"Atención<br><small>en español</small>",
+    "about-cta":"Agenda tu asesoría gratuita →",
+    "prob-label":"¿Te suena familiar?",
+    "prob-title":"Las preguntas que mantienen<br><em style='font-style:italic;color:var(--gold-light)'>a las familias despierto por las noches</em>",
+    "prob-sub":"No estás solo. Para cada una de estas preocupaciones existe una solución clara — y yo te la explico en tu idioma.",
+    "prob-h1":"¿Qué pasa con mi familia si yo falto?","prob-p1":"Si algo te ocurre mañana, ¿tu familia podría mantener su hogar y seguir adelante? Un plan cambia todo.","prob-t1":"✔ Proteger a tu familia",
+    "prob-h2":"¿Quién pagaría los gastos finales?","prob-p2":"Un funeral en USA puede costar entre $8,000 y $15,000. Esa carga no debería caer sobre las personas que ya están sufriendo.","prob-t2":"✔ Gastos finales cubiertos",
+    "prob-h3":"¿Mi dinero está trabajando para mí o se lo lleva el IRS?","prob-p3":"Existen estrategias legales para que tu dinero crezca vinculado al mercado y puedas retirarlo en el futuro <strong>sin pagar impuestos.</strong>","prob-t3":"✔ Beneficios en vida · Crecimiento sin riesgo",
+    "prob-h4":"¿Cómo construyo patrimonio sin ganar millones?","prob-p4":"No necesitas ser rico para planificar. Necesitas planificar para construir riqueza generacional para tus hijos.","prob-t4":"✔ Planificación financiera a tu medida",
+    "prob-h5":"¿Podré retirarme sin depender del Social Security?","prob-p5":"El Social Security solo cubre el 40% de tus ingresos previos. Las familias que planifican a tiempo se retiran con verdadera libertad.","prob-t5":"✔ Ahorro para el futuro",
+    "prob-h6":"¿Entiendo mis opciones o solo escucho términos?","prob-p6":"IUL, term life, whole life… Si nadie te explicó qué significa cada cosa, tomar una decisión informada es imposible. Eso es exactamente lo que hago contigo.","prob-t6":"✔ Educación financiera en tu idioma",
+    "prob-cta":"Agenda tu asesoría gratuita — es sin costo",
+    "test-label":"Lo que dicen mis clientes",
+    "test-title":"Familias reales.<br><em style='font-style:italic;color:var(--gold-dark)'>Resultados reales.</em>",
+    "test-sub":"La confianza no se pide — se construye. Estas son las palabras de personas que tomaron el primer paso.",
+    "test-nota":"✔ Testimonios de clientes reales · Los resultados pueden variar según la situación de cada persona.",
+    "lic-label":"Autorización oficial","lic-title":"Estados donde estoy licenciada",
+    "lic-sub":"Agente certificada para ejercer en los siguientes estados — tu protección está en manos de una profesional.",
+    "lic-badge":"● Licencia activa","lic-type-producer":"Life Insurance Producer","lic-type-agent":"Life Insurance Agent",
+    "lic-num-label":"N° de licencia","lic-num-label2":"N° de licencia",
+    "blog-label":"Recursos &amp; Educación","blog-title":"Aprende, decide y<br>protege lo que más amas",
+    "blog-sub":"Artículos y guías en español para que tomes las mejores decisiones financieras para tu familia.",
+    "qual-eyebrow":"Calificación Gratuita — 2 Minutos","qual-title":"Descubre si calificas<br><em style='font-style:italic;color:var(--gold)'>y qué cobertura es para tu familia</em>","qual-sub":"Completa nuestro formulario de calificación y Yunersy revisará tu información y te contactará en 24 horas con tus opciones personalizadas — sin costo, sin compromiso.","qual-check1":"Sin examen médico inicial","qual-check2":"Opciones desde $30/mes","qual-check3":"Plan personalizado en 24 hrs","qual-check4":"IUL, Temporal o Gastos Finales","qual-check5":"100% gratis — sin compromiso","qual-check6":"En inglés o español","qual-btn":"Descubrir si califico ahora","qual-note":"Toma unos 2 minutos · Tu información es privada y solo se comparte con Yunersy","calc-label":"Herramientas Gratuitas","calc-title":"Calculadoras financieras<br>para tomar mejores decisiones",
+    "calc-sub":"Herramientas interactivas para que entiendas exactamente cuánto necesitas y cuánto puede crecer tu dinero.",
+    "calc-c1-title":"Escudo Financiero","calc-c1-desc":"Calcula cuánta cobertura de seguro de vida necesita tu familia según tus ingresos, deudas y dependientes.","calc-c2-title":"Fondo Universitario","calc-c2-desc":"Descubre cuánto necesitas ahorrar hoy para cubrir la universidad de tus hijos sin endeudarte.","calc-c3-title":"Método D.I.M.E.","calc-c3-desc":"El método profesional para calcular la cobertura exacta que necesita tu familia — Deuda, Ingresos, Manutención y Educación.","calc-c4-title":"Proyección IUL","calc-c4-desc":"Simula cómo crecería tu dinero en un IUL — con el piso del 0% y el potencial del S&P 500.","calc-c5-title":"IUL vs Banco","calc-c5-desc":"¿Cuánto más hubieras ganado en un IUL vs una cuenta bancaria en los últimos 10 años? Los números te van a sorprender.","calc-now":"Calcular ahora →","calc-c-fe-title":"Gastos Finales","calc-c-fe-desc":"Ve exactamente cuánto más cuesta tu prima mensual si esperas — cada año que demoras, la tarifa sube de forma permanente.","calc-c7-title":"Protección Hipotecaria","calc-c7-desc":"Si algo te pasa, ¿tu familia se quedará en la casa? Calcula exactamente cuánta cobertura necesita tu hipoteca.","calc-c8-title":"¿Cuánto Necesito?","calc-c8-desc":"El análisis más completo: ingresos, deudas, gastos futuros y activos — obtén el monto exacto de cobertura recomendado.","calc-c6-title":"IUL vs. Banco — Del Mínimo al Máximo","calc-c6-desc":"Ve cómo crece tu dinero desde el peor hasta el mejor escenario del IUL vs. una cuenta de ahorros. Incluso el crecimiento mínimo supera al banco.","lic-type-label":"Tipo","lic-type-label2":"Tipo","test-p1":"Yunersy me explicó todo con una paciencia y claridad que nunca había encontrado. Finalmente entendí cómo el seguro de vida también podía hacerme crecer dinero. Mi familia está protegida y yo duermo tranquilo.","test-p2":"Como mamá soltera tenía miedo de no poder proteger a mis hijos si me pasaba algo. Yunersy me orientó sin presiones y encontramos un plan que cabe en mi presupuesto. Es más que una asesora — es alguien que de verdad se preocupa.","test-p3":"Pensaba que los seguros de vida eran solo para gente mayor o muy rica. Yunersy cambió completamente mi perspectiva y hoy tengo una póliza que también funciona como inversión. Ojalá hubiera empezado antes.","test-loc1":"Nueva Jersey","calc-compare":"Ver comparación →","calc-q":"¿Tienes preguntas sobre los resultados?","calc-q-sub":"Después de usar cualquier calculadora, podemos analizar juntos los resultados y diseñar tu plan personalizado.","calc-expert":"Hablar con un experto →",
+    "fe-label":"Calculadora — Seguro de Gastos Finales","fe-title":"¿Cuánto te cuesta realmente esperar?",
+    "fe-sub":"Ingresa tu edad actual y ve cuánto más pagas si esperas para obtener una póliza de gastos finales.",
+    "fe-age-label":"Tu edad actual","fe-coverage-label":"Monto de cobertura",
+    "fe-cta-text":"El mejor momento para asegurarte fue ayer. El segundo mejor momento es hoy.",
+    "fe-cta-btn":"Asegúrate hoy →",
+    "team-label":"El Equipo","team-title":"Personas reales,<br>resultados reales",
+    "team-role":"Agente de Seguros de Vida · NJ &amp; FL",
+    "team-bio":"Agente licenciada especializada en estrategias IUL y protección familiar para la comunidad hispana en USA. Con experiencia directa como emprendedora e inmigrante, entiende los desafíos reales de las familias latinas y diseña soluciones financieras que realmente funcionan.",
+    "join-label":"Oportunidad de Carrera","join-title":"¿Quieres una carrera<br>con propósito e ingresos ilimitados?",
+    "join-sub":"Únete al equipo JCNay Vida. Te capacitamos desde cero para convertirte en agente de seguros de vida y construir tu propio negocio ayudando a familias hispanas.",
+    "join-cta":"💬 Quiero Unirme al Equipo","join-cost":"Costo para empezar","join-remote":"Remoto desde casa","join-income":"Ingresos ilimitados",
+    "contact-label":"Contacto","contact-title":"Hablemos sobre<br>tu futuro financiero",
+    "contact-sub":"Consulta gratuita, sin compromiso. Te respondemos en menos de 24 horas.",
+    "contact-area":"Área de servicio","contact-avail":"Disponibilidad","contact-hours":"Lunes a Sábado · 9am – 8pm EST",
+    "contact-wa":"💬 Escribir por WhatsApp ahora",
+    "form-title":"Cuéntanos sobre<br><em style='color:var(--gold-light)'>tu situación</em>",
+    "form-name":"Tu nombre","form-placeholder-name":"María García",
+    "form-interest":"¿Qué te interesa?",
+    "opt-iul":"Seguro de vida IUL","opt-ret":"Retiro libre de impuestos","opt-fam":"Protección familiar","opt-age":"Unirme como agente","opt-edu":"Educación financiera",
+    "form-msg":"Mensaje","form-placeholder-msg":"Cuéntame un poco sobre tu situación...","form-btn":"Enviar por WhatsApp ✦"
+  }
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  localStorage.setItem('jcnay-lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang] && T[lang][key]) el.innerHTML = T[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (T[lang] && T[lang][key]) el.placeholder = T[lang][key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  // Update WA links based on language
+  const waHero = document.querySelector('.btn-wa-hero');
+  if (waHero) {
+    waHero.href = lang === 'en'
+      ? 'https://wa.me/19086774196?text=Hi%20Yunersy,%20I%27d%20like%20to%20schedule%20a%20free%20consultation.'
+      : 'https://wa.me/19086774196?text=Hola%20Yunersy%2C%20quiero%20agendar%20mi%20asesor%C3%ADa%20gratuita.';
+  }
+  // Recalculate final expense with new labels
+  if (typeof calcFinalExpense === 'function') calcFinalExpense();
+}
+
+// Init on load
+const _initLang = localStorage.getItem('jcnay-lang') || 'en';
+document.addEventListener('DOMContentLoaded', () => setLang(_initLang));
+</script>
+
 </body>
 </html>
